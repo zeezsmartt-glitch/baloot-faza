@@ -1,0 +1,17 @@
+# إعداد نشر «بلوت فزاع» على Render عبر Blueprint
+# الخطة المجانية: بلا قرص دائم — البيانات تنمسح مع إعادة التشغيل/النشر، والخدمة تنام عند الخمول.
+services:
+  - type: web
+    name: baloot-faza
+    runtime: node
+    plan: free
+    buildCommand: echo "No build step needed"
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      # كلمة مرور لوحة الأدمن — تُدخل يدوياً وقت إنشاء الـ Blueprint ولا تُحفظ في المستودع
+      - key: ADMIN_PASSWORD
+        sync: false
+      # ملف قاعدة البيانات المحلي (مؤقت على الخطة المجانية)
+      - key: DATA_FILE
+        value: ./data/db.json
