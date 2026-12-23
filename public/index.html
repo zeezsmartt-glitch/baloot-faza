@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بلوت فزاع</title>
+<meta name="description" content="بلوت فزاع — لعبة بلوت سعودية مع الأصدقاء">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Cairo:wght@400;700;900&family=Tajawal:wght@400;500;700;900&family=Rubik:wght@400;600;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#d4af37; --gold2:#f3d97b; --gold-dim:#8a6d1f;
+  --felt:#0b5d3b; --felt2:#073d27; --felt-edge:#052e1d;
+  --bg:#07140f; --panel:rgba(10,32,23,.88); --panel2:rgba(16,46,33,.92);
+  --text:#f5efdd; --muted:#b9c4b4; --red:#c0392b; --green-btn:#12805c;
+  --radius:18px; --font:'Almarai',system-ui,sans-serif;
+  --shadow:0 18px 50px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--font); color:var(--text); min-height:100dvh;
+  background:
+    radial-gradient(1100px 600px at 50% -10%, rgba(212,175,55,.16), transparent 60%),
+    radial-gradient(900px 700px at 85% 110%, rgba(18,128,92,.25), transparent 60%),
+    linear-gradient(180deg,#0a1f16 0%, var(--bg) 55%, #040c08 100%);
+  overflow-x:hidden;
+}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.05;
+  background-image:repeating-linear-gradient(45deg,var(--gold) 0 1px,transparent 1px 26px),repeating-linear-gradient(-45deg,var(--gold) 0 1px,transparent 1px 26px);}
+button{font-family:inherit;cursor:pointer}
+input,select{font-family:inherit}
+.hidden{display:none!important}
+.wrap{max-width:1080px;margin:0 auto;padding:18px 14px calc(26px + env(safe-area-inset-bottom));position:relative;z-index:1}
+
+/* ---------- Header / hero ---------- */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 2px 14px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .suits{font-size:26px;letter-spacing:2px;color:var(--gold2);text-shadow:0 2px 10px rgba(212,175,55,.5)}
+.brand h1{margin:0;font-size:clamp(26px,6vw,40px);font-weight:800;line-height:1.1;
+  background:linear-gradient(180deg,#fff3c4,var(--gold2) 45%,var(--gold) 70%,#9a7b24);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.brand .sub{color:var(--muted);font-size:13px;margin-top:2px}
+.icon-btn{background:var(--panel);border:1px solid rgba(212,175,55,.45);color:var(--gold2);
+  width:44px;height:44px;border-radius:14px;font-size:19px;display:grid;place-items:center;transition:.15s}
+.icon-btn:hover{border-color:var(--gold);transform:translateY(-1px)}
+.top-actions{display:flex;gap:8px;align-items:center}
+
+.panel{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid rgba(212,175,55,.35);
+  border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;position:relative}
+.panel::after{content:"";position:absolute;inset:5px;border:1px solid rgba(212,175,55,.14);border-radius:13px;pointer-events:none}
+.panel h2{margin:0 0 12px;font-size:19px;color:var(--gold2)}
+.panel h3{margin:0 0 8px;font-size:16px;color:var(--gold2)}
+
+.player-card{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.player-id{display:flex;align-items:center;gap:12px;min-width:0}
+.avatar{width:56px;height:56px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;font-size:26px;font-weight:800;
+  background:radial-gradient(circle at 35% 30%,#1d7a52,#073d27);border:2px solid var(--gold);color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.player-name{font-size:21px;font-weight:800;word-break:break-word}
+.player-meta{color:var(--muted);font-size:13px;margin-top:2px}
+.wallet{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:7px;background:rgba(0,0,0,.35);border:1px solid rgba(212,175,55,.5);
+  padding:8px 14px;border-radius:999px;font-weight:800;font-size:16px}
+.chip.vip{background:linear-gradient(180deg,#f7e08a,#d4af37);color:#3a2c05;border-color:#ffe9a3}
+.chip.dim{opacity:.55;font-weight:700}
+.name-edit{display:flex;gap:8px;flex-wrap:wrap}
+input[type=text],input[type=password],select{background:rgba(0,0,0,.4);border:1px solid rgba(212,175,55,.4);color:var(--text);
+  border-radius:12px;padding:11px 14px;font-size:16px;outline:none;min-width:0}
+input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.18)}
+input::placeholder{color:#8fa08c}
+
+.btn{border:1px solid rgba(212,175,55,.55);background:linear-gradient(180deg,#175c3f,#0b3d29);color:#fff;
+  padding:12px 20px;border-radius:14px;font-size:16px;font-weight:800;transition:.15s;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.btn:hover:not(:disabled){transform:translateY(-1px);border-color:var(--gold)}
+.btn:active:not(:disabled){transform:translateY(0) scale(.98)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.gold{background:linear-gradient(180deg,#f7e08a,#d4af37 60%,#a8821f);color:#33270a;border-color:#ffe9a3}
+.btn.danger{background:linear-gradient(180deg,#8e2f24,#5f1d15);border-color:rgba(255,150,130,.5)}
+.btn.ghost{background:rgba(0,0,0,.3);color:var(--gold2)}
+.btn.small{padding:8px 14px;font-size:14px;border-radius:11px}
+.btn.big{width:100%;padding:16px;font-size:19px;border-radius:16px}
+
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-bottom:16px}
+.mode-card{text-align:right;width:100%;color:var(--text);display:block}
+.mode-card .ico{font-size:34px;display:block;margin-bottom:8px}
+.mode-card .t{font-size:20px;font-weight:800;color:var(--gold2);display:block;margin-bottom:4px}
+.mode-card .d{color:var(--muted);font-size:14px;line-height:1.7;display:block}
+.mode-card .row{display:flex;gap:8px;margin-top:12px}
+.mode-card .row input{flex:1}
+.mode-card .row .btn{flex:0 0 auto}
+.code-input{text-transform:uppercase;letter-spacing:3px;text-align:center;font-weight:800}
+
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-bottom:16px}
+.room-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;border-radius:13px;
+  background:rgba(0,0,0,.28);border:1px solid rgba(212,175,55,.22);margin-bottom:9px}
+.room-row .rn{font-weight:800;font-size:16px}
+.room-row .rm{color:var(--muted);font-size:12.5px;margin-top:2px;line-height:1.6}
+.empty{color:var(--muted);text-align:center;padding:18px 8px;line-height:1.9}
+.howto{line-height:2;color:#e8e2cd;font-size:15px}
+.howto b{color:var(--gold2)}
+footer{text-align:center;color:var(--muted);padding:22px 10px 6px;font-size:14px}
+footer .suits{color:var(--gold);letter-spacing:4px;display:block;margin-bottom:6px}
+
+/* ---------- VIP customize ---------- */
+.swatches{display:flex;flex-wrap:wrap;gap:9px;margin:8px 0 4px}
+.swatch{width:44px;height:44px;border-radius:12px;border:2px solid rgba(255,255,255,.25);position:relative;padding:0;transition:.12s}
+.swatch:hover{transform:scale(1.07)}
+.swatch.sel{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(212,175,55,.45)}
+.swatch span{position:absolute;inset:auto 0 -18px;font-size:10px;color:var(--muted);text-align:center;white-space:nowrap}
+.swatch-wrap{margin-bottom:20px}
+.preset-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px;margin:8px 0}
+.preset{background:radial-gradient(circle at 50% 40%,#0e6b44,#06351f);border:2px solid rgba(212,175,55,.35);border-radius:14px;
+  padding:10px 6px 7px;color:var(--text);display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12.5px;font-weight:700}
+.preset svg{width:46px;height:46px}
+.preset.sel{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(212,175,55,.4)}
+.preset img{width:46px;height:46px;object-fit:cover;border-radius:9px}
+.field{margin:14px 0}
+.field label{display:flex;justify-content:space-between;font-weight:700;margin-bottom:7px;font-size:15px}
+.field label output{color:var(--gold2)}
+input[type=range]{width:100%;accent-color:var(--gold);height:28px}
+input[type=color]{width:52px;height:40px;border:1px solid rgba(212,175,55,.5);border-radius:10px;background:rgba(0,0,0,.3);padding:3px;cursor:pointer}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed rgba(212,175,55,.18)}
+.switch{position:relative;width:54px;height:30px;flex:0 0 auto}
+.switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer;z-index:2}
+.switch i{position:absolute;inset:0;background:rgba(255,255,255,.14);border:1px solid rgba(212,175,55,.4);border-radius:999px;transition:.18s}
+.switch i::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#cfd8c8;transition:.18s}
+.switch input:checked + i{background:linear-gradient(180deg,#f3d97b,#b8912a)}
+.switch input:checked + i::after{transform:translateX(-24px);background:#fff8dd}
+[dir=ltr] .switch input:checked + i::after{transform:translateX(24px)}
+.preview-name{font-size:22px;font-weight:800;text-align:center;padding:10px;background:rgba(0,0,0,.3);border-radius:12px;border:1px dashed rgba(212,175,55,.4)}
+.vip-lock{text-align:center;padding:14px 6px;line-height:2}
+.vip-lock .big-ico{font-size:42px}
+
+/* ---------- Room ---------- */
+.room-wrap{max-width:1180px;margin:0 auto;padding:10px 10px calc(12px + env(safe-area-inset-bottom));position:relative;z-index:1;
+  display:flex;flex-direction:column;min-height:100dvh}
+.room-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.room-title{font-weight:800;font-size:17px;color:var(--gold2)}
+.room-title .code{background:rgba(0,0,0,.4);border:1px dashed var(--gold);border-radius:9px;padding:2px 10px;letter-spacing:2px;color:#fff;margin-inline-start:6px}
+.head-btns{display:flex;gap:7px;flex-wrap:wrap}
+.score-strip{display:flex;gap:9px;flex-wrap:wrap;align-items:stretch;margin-bottom:8px}
+.score-box{flex:1;min-width:120px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid rgba(212,175,55,.4);
+  border-radius:14px;padding:7px 12px;text-align:center}
+.score-box .lbl{font-size:12px;color:var(--muted);font-weight:700}
+.score-box .val{font-size:24px;font-weight:800;line-height:1.15}
+.score-box.us .val{color:#7fe3ae}.score-box.them .val{color:#ffb59d}
+.score-box.info{flex:1.4;display:flex;flex-direction:column;justify-content:center}
+.score-box.info .val{font-size:16px;color:var(--gold2)}
+.turn-bar{display:flex;align-items:center;justify-content:center;gap:10px;min-height:34px;margin-bottom:6px;
+  font-weight:800;font-size:16px;color:var(--gold2);text-align:center;flex-wrap:wrap}
+.timer{display:inline-grid;place-items:center;min-width:44px;height:30px;padding:0 9px;border-radius:999px;
+  background:rgba(0,0,0,.45);border:1px solid var(--gold);color:#fff;font-size:15px}
+.timer.urgent{background:#7c2318;border-color:#ff9d8a;animation:pulse .6s infinite alternate}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.09)}}
+
+.table-zone{position:relative;flex:1;min-height:380px}
+.table{position:absolute;inset:8px 4px;border-radius:46% / 34%;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(255,255,255,.14), transparent 55%),
+    radial-gradient(ellipse at 50% 50%, var(--felt) 0%, var(--felt2) 68%, var(--felt-edge) 100%);
+  border:10px solid #4a2f16;
+  box-shadow:inset 0 0 0 3px var(--gold), inset 0 0 70px rgba(0,0,0,.65), 0 24px 60px rgba(0,0,0,.6);
+  overflow:hidden;transition:background .4s}
+.table::before{content:"";position:absolute;inset:14px;border:2px solid rgba(212,175,55,.35);border-radius:46% / 34%;pointer-events:none}
+.center-emblem{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;
+  display:grid;place-items:center;color:var(--gold2)}
+.center-emblem svg{width:100%;height:100%;filter:drop-shadow(0 4px 14px rgba(0,0,0,.5))}
+.center-emblem img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.center-emblem .emblem-name{position:absolute;bottom:-4px;font-size:12px;font-weight:800;color:var(--gold2);text-shadow:0 2px 6px #000}
+
+.seat{position:absolute;z-index:5;display:flex;flex-direction:column;align-items:center;gap:4px;width:132px;max-width:34vw}
+.seat.pos-bottom{bottom:2px;left:50%;transform:translateX(-50%)}
+.seat.pos-top{top:2px;left:50%;transform:translateX(-50%)}
+.seat.pos-right{right:0;top:50%;transform:translateY(-50%)}
+.seat.pos-left{left:0;top:50%;transform:translateY(-50%)}
+.seat .ava{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:23px;font-weight:800;color:#fff;
+  background:radial-gradient(circle at 35% 30%,#2a8a5f,#073d27);border:2.5px solid rgba(212,175,55,.75);box-shadow:0 8px 20px rgba(0,0,0,.5);position:relative}
+.seat.empty-seat .ava{background:rgba(0,0,0,.35);border-style:dashed;color:var(--muted)}
+.seat.turn .ava{border-color:var(--gold2);box-shadow:0 0 0 4px rgba(243,217,123,.55),0 0 26px rgba(243,217,123,.8);animation:pulse .7s infinite alternate}
+.seat .ava .crown{position:absolute;top:-15px;inset-inline-end:-9px;font-size:19px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+.seat .ava .off{position:absolute;bottom:-2px;inset-inline-start:-2px;width:14px;height:14px;border-radius:50%;background:#e74c3c;border:2px solid #123}
+.seat .sname{max-width:100%;background:rgba(0,0,0,.55);border:1px solid rgba(212,175,55,.4);border-radius:999px;
+  padding:3px 11px;font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seat .smeta{font-size:11.5px;color:#dce8d2;background:rgba(0,0,0,.4);border-radius:999px;padding:1px 9px}
+.seat .kick{position:absolute;top:-6px;inset-inline-start:-8px;width:26px;height:26px;border-radius:50%;border:1px solid #ff9d8a;
+  background:#7c2318;color:#fff;font-size:13px;line-height:1;z-index:6}
+.backs{display:flex;justify-content:center}
+.backs .back{width:17px;height:25px;border-radius:3.5px;margin-inline-start:-7px;border:1.5px solid #e8e2cd;
+  background:repeating-linear-gradient(45deg,#7c1f1f 0 4px,#a52a2a 4px 8px);box-shadow:0 2px 5px rgba(0,0,0,.45)}
+.backs .back:first-child{margin-inline-start:0}
+
+/* ---------- Cards ---------- */
+.card{--cw:64px;width:var(--cw);aspect-ratio:5/7;background:linear-gradient(160deg,#fffef8,#f1ead6);border-radius:9px;
+  border:1px solid #c9bd9c;box-shadow:0 7px 16px rgba(0,0,0,.45);color:#1c1c22;position:relative;flex:0 0 auto;
+  display:flex;flex-direction:column;justify-content:space-between;padding:5px 6px;user-select:none}
+.card.red{color:#c0392b}
+.card .corner{font-weight:800;line-height:1;font-size:calc(var(--cw)*.26);display:flex;flex-direction:column;align-items:center;width:fit-content}
+.card .corner small{font-size:calc(var(--cw)*.24);line-height:1}
+.card .pip{align-self:center;font-size:calc(var(--cw)*.52);line-height:1;text-shadow:0 1px 0 rgba(0,0,0,.08)}
+.card .corner.flip{align-self:flex-end;transform:rotate(180deg)}
+.card.face-down{background:repeating-linear-gradient(45deg,#7c1f1f 0 6px,#a52a2a 6px 12px);border:3px solid #f5efdd}
+.card.face-down::after{content:"♠";position:absolute;inset:0;display:grid;place-items:center;color:rgba(243,217,123,.85);font-size:calc(var(--cw)*.45)}
+.trick{position:absolute;inset:0;z-index:4;pointer-events:none}
+.trick .tcard{position:absolute;left:50%;top:50%}
+.trick .tcard .card{--cw:clamp(52px,11vw,76px)}
+.trick .tp-bottom{transform:translate(-50%,18%) rotate(-3deg)}
+.trick .tp-top{transform:translate(-50%,-118%) rotate(178deg)}
+.trick .tp-right{transform:translate(28%,-50%) rotate(88deg)}
+.trick .tp-left{transform:translate(-128%,-50%) rotate(-88deg)}
+.trick .who{position:absolute;left:50%;bottom:-19px;transform:translateX(-50%);font-size:11px;font-weight:800;color:#fff;
+  background:rgba(0,0,0,.55);padding:1px 8px;border-radius:999px;white-space:nowrap}
+.faceup-zone{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;text-align:center}
+.faceup-zone .card{--cw:clamp(62px,13vw,88px);margin:0 auto;box-shadow:0 0 0 3px var(--gold),0 14px 30px rgba(0,0,0,.55)}
+.faceup-zone .lbl{margin-top:7px;font-weight:800;color:var(--gold2);text-shadow:0 2px 8px #000;font-size:14px}
+
+.hand-zone{padding-top:8px}
+.hand{display:flex;justify-content:center;direction:ltr;padding:14px 4px 4px;min-height:calc(clamp(66px,17vw,96px)*1.4 + 18px)}
+.hand .card{--cw:clamp(66px,17vw,96px);margin-inline-start:calc(clamp(66px,17vw,96px)*-.42);transition:transform .15s,filter .15s,opacity .15s;padding:0}
+.hand .card:first-child{margin-inline-start:0}
+.hand button.card{cursor:pointer;font-family:inherit;text-align:left}
+.hand .card .inner{display:flex;flex-direction:column;justify-content:space-between;height:100%;padding:6px 7px}
+.hand .card.playable:hover,.hand .card.playable:focus-visible{transform:translateY(-16px);z-index:9;box-shadow:0 0 0 3px var(--gold2),0 16px 28px rgba(0,0,0,.55)}
+.hand .card.illegal{filter:grayscale(.75) brightness(.62);opacity:.55;cursor:not-allowed}
+.hand .card.waiting{filter:brightness(.88)}
+.action-bar{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;padding:10px 2px 2px}
+.action-bar .btn{min-width:118px}
+
+/* bidding / overlays */
+.overlay{position:fixed;inset:0;background:rgba(2,10,6,.72);backdrop-filter:blur(3px);z-index:60;
+  display:grid;place-items:center;padding:16px;overflow-y:auto}
+.sheet{width:min(560px,100%);max-height:92dvh;overflow-y:auto}
+.sheet.wide{width:min(680px,100%)}
+.bid-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:14px}
+.bid-btn{padding:17px 10px;font-size:19px;border-radius:16px}
+.bid-btn .d{display:block;font-size:13px;font-weight:700;opacity:.85;margin-top:3px}
+.suit-pick{display:flex;gap:10px;justify-content:center;margin:14px 0 4px}
+.suit-pick button{width:62px;height:62px;font-size:33px;border-radius:16px;background:linear-gradient(160deg,#fffef8,#f1ead6);
+  border:3px solid transparent;color:#1c1c22;box-shadow:0 8px 18px rgba(0,0,0,.4)}
+.suit-pick button.red{color:#c0392b}
+.suit-pick button.sel{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.5)}
+.bids-log{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:12px}
+.bids-log span{background:rgba(0,0,0,.4);border:1px solid rgba(212,175,55,.35);border-radius:999px;padding:4px 12px;font-size:13.5px;font-weight:700}
+.result-hero{text-align:center;padding:8px 0 2px}
+.result-hero .big{font-size:56px;line-height:1.15}
+.result-hero h2{font-size:27px;margin:6px 0}
+.result-hero p{color:var(--muted);line-height:1.9;margin:4px 0}
+table.hist{width:100%;border-collapse:collapse;font-size:14.5px}
+table.hist th,table.hist td{padding:8px 6px;border-bottom:1px solid rgba(212,175,55,.2);text-align:center}
+table.hist th{color:var(--gold2)}
+.info-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:10px}
+.mini{background:rgba(0,0,0,.3);border:1px solid rgba(212,175,55,.25);border-radius:14px;padding:12px}
+.mini h3{margin-bottom:6px}
+.mini .line{color:#e8e2cd;line-height:1.9;font-size:14.5px}
+.mini .card{--cw:44px;display:inline-flex;vertical-align:middle;margin-inline-end:6px}
+
+#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,90px);z-index:200;
+  background:linear-gradient(180deg,#2a1410,#1a0d0a);border:1px solid #e08a76;color:#ffe9e2;padding:13px 20px;border-radius:15px;
+  font-weight:800;box-shadow:var(--shadow);transition:transform .3s;max-width:min(92vw,520px);text-align:center;line-height:1.7}
+#toast.show{transform:translate(-50%,0)}
+#toast.ok{background:linear-gradient(180deg,#0e4630,#07281b);border-color:var(--gold);color:#fff6d8}
+.maintenance{text-align:center;padding:60px 20px}
+.maintenance .big{font-size:64px}
+.maintenance h2{font-size:28px;color:var(--gold2)}
+.maintenance p{color:var(--muted);line-height:2;font-size:17px}
+.vol-row{display:flex;align-items:center;gap:10px}
+.vol-row input[type=range]{flex:1}
+@media (max-width:560px){
+  .seat{width:104px}.seat .ava{width:44px;height:44px;font-size:19px}
+  .seat .sname{font-size:12.5px;padding:2px 8px}
+  .table{border-width:7px;border-radius:38% / 30%}
+  .table::before{border-radius:38% / 30%}
+  .score-box .val{font-size:20px}
+  .bid-grid{grid-template-columns:1fr}
+  .panel{padding:15px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+/* ===================== بلوت فزاع — واجهة اللاعب ===================== */
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS = {
+  get(k, d=null){ try{ const v = localStorage.getItem('faza_'+k); return v===null?d:JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem('faza_'+k, JSON.stringify(v)); }catch(e){} },
+  del(k){ try{ localStorage.removeItem('faza_'+k); }catch(e){} }
+};
+
+const SUITS = {
+  spades:  {sym:'♠', name:'سبيت',  red:false},
+  hearts:  {sym:'♥', name:'هاص',   red:true},
+  diamonds:{sym:'♦', name:'ديناري',red:true},
+  clubs:   {sym:'♣', name:'شريا',  red:false}
+};
+const SUIT_ALIASES = {s:'spades',spade:'spades','♠':'spades',h:'hearts',heart:'hearts','♥':'hearts',
+  d:'diamonds',diamond:'diamonds','♦':'diamonds',c:'clubs',club:'clubs','♣':'clubs',
+  'سبيت':'spades','هاص':'hearts','ديناري':'diamonds','شريا':'clubs','كلفس':'clubs'};
+function suitKey(s){
+  if(s==null) return null;
+  const k = String(s).trim().toLowerCase();
+  return SUITS[k] ? k : (SUIT_ALIASES[k] || SUIT_ALIASES[String(s).trim()] || null);
+}
+function rankLabel(r){
+  const m = {a:'A',ace:'A',k:'K',king:'K',q:'Q',queen:'Q',j:'J',jack:'J','11':'J','12':'Q','13':'K','14':'A','1':'A'};
+  const k = String(r ?? '').trim().toLowerCase();
+  return m[k] || String(r ?? '').toUpperCase();
+}
+const RANK_ORDER = {'A':0,'K':1,'Q':2,'J':3,'10':4,'9':5,'8':6,'7':7,'6':8,'5':9,'4':10,'3':11,'2':12};
+const SUIT_ORDER = {spades:0,hearts:1,clubs:2,diamonds:3};
+
+const state = {
+  config:null, player:null, room:null, privateRooms:[],
+  view:'home',            // home | room
+  name: LS.get('name','') || '',
+  token: LS.get('token','') || '',
+  roomId: LS.get('roomId','') || '',
+  inviteCode: new URLSearchParams(location.search).get('code') || '',
+  busy:false, lastRoomHash:'', lastHomeHash:'',
+  seenEvents:new Set(), eventsPrimed:false,
+  bidSuit:null, showBid:false, showResultFor:'',
+  sound:{ muted: !!LS.get('muted',false), volume: LS.get('volume',0.8) },
+  audioCtx:null, audioReady:false
+};
+
+/* ---------------- API ---------------- */
+async function api(path, opts={}){
+  const res = await fetch(path, {
+    method: opts.method || 'GET',
+    headers: {'Content-Type':'application/json'},
+    body: opts.body ? JSON.stringify(opts.body) : undefined
+  });
+  let data = null;
+  try{ data = await res.json(); }catch(e){ /* رد غير JSON */ }
+  if(data && data.error && !opts.allowError){
+    const err = new Error(typeof data.error === 'string' ? data.error : (data.error.message || 'حدث خطأ'));
+    err.data = data; throw err;
+  }
+  if(!res.ok && !data) throw new Error('تعذّر الاتصال بالخادم (' + res.status + ')');
+  return data || {};
+}
+let toastTimer = null;
+function toast(msg, ok=false){
+  const t = $('#toast');
+  t.textContent = msg; t.className = 'show' + (ok ? ' ok' : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>{ t.className=''; }, 4200);
+}
+function errText(e, fallback='حدث خطأ غير متوقع، حاول مرة أخرى'){
+  const d = e && e.data;
+  if(d && (d.needed != null)){
+    return 'رصيدك من الكوينز لا يكفي 🪙 تحتاج ' + d.needed + ' كوينز' +
+      (d.balance != null ? ' ورصيدك الحالي ' + d.balance : '') + '.';
+  }
+  return (e && e.message) || fallback;
+}
+
+/* ---------------- Config helpers ---------------- */
+function cfg(){ return state.config || {}; }
+function txt(key, fallback){
+  const t = cfg().texts || {};
+  const v = t[key];
+  return (typeof v === 'string' && v.trim()) ? v : fallback;
+}
+function sectionOn(key){
+  const s = cfg().sections;
+  if(!s || typeof s !== 'object') return true;
+  if(s[key] === false) return false;
+  if(s[key] && typeof s[key] === 'object' && s[key].enabled === false) return false;
+  return true;
+}
+function settingNum(keys){
+  const s = cfg().settings || {};
+  for(const k of keys){ if(s[k] != null && !isNaN(+s[k])) return +s[k]; }
+  for(const k of Object.keys(s)){
+    const lk = k.toLowerCase();
+    if(keys.some(w => lk.includes(w)) && !isNaN(+s[k])) return +s[k];
+  }
+  return null;
+}
+function applyThemeAndFont(){
+  const c = cfg(), theme = c.theme || {}, root = document.documentElement.style;
+  const pick = (...ks) => { for(const k of ks) if(theme[k]) return theme[k]; return null; };
+  const gold = pick('gold','accent','primary','goldColor');
+  if(gold){ root.setProperty('--gold', gold); }
+  const gold2 = pick('goldLight','accentLight','secondary');
+  if(gold2){ root.setProperty('--gold2', gold2); }
+  const felt = pick('table','tableColor','felt','feltColor');
+  if(felt) root.setProperty('--felt', felt);
+  const bg = pick('background','bg','backgroundColor');
+  if(bg) root.setProperty('--bg', bg);
+  // الخط: من theme/settings/fonts — الافتراضي Almarai
+  let font = pick('font','fontFamily') || (c.settings && (c.settings.font || c.settings.fontFamily)) || null;
+  if(!font && c.fonts){
+    if(typeof c.fonts === 'string') font = c.fonts;
+    else if(c.fonts.current) font = c.fonts.current;
+    else if(c.fonts.default) font = c.fonts.default;
+    else if(c.fonts.selected) font = c.fonts.selected;
+  }
+  if(font){
+    if(typeof font === 'object') font = font.family || font.name || font.id;
+    if(font) root.setProperty('--font', "'" + String(font).replace(/['"]/g,'') + "',system-ui,sans-serif");
+  }
+  const title = txt('title', txt('appName', txt('name','بلوت فزاع')));
+  document.title = title;
+}
+
+/* ---------------- الأصوات ---------------- */
+function ensureAudio(){
+  if(state.audioReady){ if(state.audioCtx && state.audioCtx.state==='suspended') state.audioCtx.resume(); return; }
+  try{
+    state.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    state.audioReady = true;
+  }catch(e){ state.audioReady = false; }
+}
+document.addEventListener('pointerdown', ensureAudio, {passive:true});
+document.addEventListener('keydown', ensureAudio);
+
+function beep(freq, dur=0.12, type='sine', gain=0.25, delay=0, slideTo=null){
+  if(!state.audioReady || !state.audioCtx || state.sound.muted) return;
+  if(cfg().sounds && cfg().sounds.enabled === false) return;
+  const ctx = state.audioCtx, t0 = ctx.currentTime + delay;
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, t0);
+  if(slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+  const vol = Math.max(0, Math.min(1, state.sound.volume)) * gain;
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(Math.max(vol,0.0002), t0 + 0.015);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  o.connect(g).connect(ctx.destination);
+  o.start(t0); o.stop(t0 + dur + 0.05);
+}
+function noiseBurst(dur=0.09, gain=0.18, delay=0, freq=1800){
+  if(!state.audioReady || !state.audioCtx || state.sound.muted) return;
+  if(cfg().sounds && cfg().sounds.enabled === false) return;
+  const ctx = state.audioCtx, t0 = ctx.currentTime + delay;
+  const len = Math.max(1, Math.floor(ctx.sampleRate * dur));
+  const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+  const ch = buf.getChannelData(0);
+  for(let i=0;i<len;i++) ch[i] = (Math.random()*2-1) * (1 - i/len);
+  const src = ctx.createBufferSource(); src.buffer = buf;
+  const f = ctx.createBiquadFilter(); f.type='bandpass'; f.frequency.value=freq; f.Q.value=0.8;
+  const g = ctx.createGain(); g.gain.value = Math.max(0,Math.min(1,state.sound.volume)) * gain;
+  src.connect(f).connect(g).connect(ctx.destination);
+  src.start(t0);
+}
+const SFX = {
+  deal(){ for(let i=0;i<4;i++) noiseBurst(0.07,0.14,i*0.09,2400); },
+  play(){ noiseBurst(0.08,0.22,0,1500); beep(220,0.07,'triangle',0.10); },
+  collect(){ noiseBurst(0.16,0.16,0,900); beep(392,0.14,'sine',0.14,0.02,523); },
+  coins(){ [1319,1568,2093].forEach((f,i)=>beep(f,0.16,'square',0.07,i*0.07)); },
+  win(){ [523,659,784,1047].forEach((f,i)=>beep(f,0.28,'triangle',0.20,i*0.13)); },
+  lose(){ [392,330,262].forEach((f,i)=>beep(f,0.3,'triangle',0.16,i*0.16)); },
+  bid(){ beep(660,0.12,'sine',0.16); beep(880,0.16,'sine',0.16,0.1); },
+  turn(){ beep(988,0.1,'sine',0.12); beep(1319,0.14,'sine',0.12,0.09); },
+  click(){ beep(740,0.05,'sine',0.08); },
+  error(){ beep(196,0.18,'sawtooth',0.08); }
+};
+function speak(text){
+  if(!text || state.sound.muted || !state.audioReady) return;
+  if(cfg().sounds && cfg().sounds.enabled === false) return;
+  if(!('speechSynthesis' in window)) return;
+  try{
+    const u = new SpeechSynthesisUtterance(String(text));
+    u.lang = 'ar-SA';
+    u.volume = Math.max(0, Math.min(1, state.sound.volume));
+    u.rate = 1.02;
+    const voices = speechSynthesis.getVoices() || [];
+    const ar = voices.find(v => /^ar/i.test(v.lang)) ;
+    if(ar) u.voice = ar;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+const EVENT_SFX = [
+  [/deal|distribut|توزيع/i,'deal'], [/play|card|رمي|لعب/i,'play'],
+  [/trick|collect|win.*trick|جمع|شوط/i,'collect'], [/coin|كوينز/i,'coins'],
+  [/match.*win|قهوة|فوز.*مباراة|champion/i,'win'], [/bid|hokm|sun|حكم|صن|شراء/i,'bid'],
+  [/turn|دور/i,'turn'], [/lose|خسارة/i,'lose']
+];
+function handleEvents(events){
+  if(!Array.isArray(events)) return;
+  if(!state.eventsPrimed){ // أول تحميل: لا نعيد تشغيل أحداث قديمة
+    events.forEach(ev => { if(ev && ev.id != null) state.seenEvents.add(String(ev.id)); });
+    state.eventsPrimed = true; return;
+  }
+  const phrases = (cfg().sounds && cfg().sounds.phrases) || {};
+  for(const ev of events){
+    if(!ev) continue;
+    const id = ev.id != null ? String(ev.id) : null;
+    if(id && state.seenEvents.has(id)) continue;
+    if(id) state.seenEvents.add(id);
+    const type = String(ev.type || '');
+    const hit = EVENT_SFX.find(([re]) => re.test(type));
+    if(hit && SFX[hit[1]]) SFX[hit[1]]();
+    const phrase = ev.phrase || phrases[type] || phrases[ev.type];
+    if(phrase) speak(phrase);
+  }
+  if(state.seenEvents.size > 600){ // تنظيف ذاكرة الأحداث
+    state.seenEvents = new Set([...state.seenEvents].slice(-300));
+  }
+}
+
+
+/* ---------------- عرض الأوراق والأسماء ---------------- */
+function cardHTML(card, cls=''){
+  if(!card) return '';
+  const sk = suitKey(card.suit), s = sk ? SUITS[sk] : {sym:String(card.suit||'?'), red:false};
+  const r = rankLabel(card.rank);
+  return `<div class="card ${s.red?'red':''} ${cls}" aria-label="${esc(r)} ${esc(s.name||'')}">
+    <div class="inner" style="display:flex;flex-direction:column;justify-content:space-between;height:100%">
+      <span class="corner">${esc(r)}<small>${esc(s.sym)}</small></span>
+      <span class="pip">${esc(s.sym)}</span>
+      <span class="corner flip">${esc(r)}<small>${esc(s.sym)}</small></span>
+    </div></div>`;
+}
+function usernameStyle(custom){
+  if(!custom || typeof custom !== 'object') return '';
+  const color = custom.usernameColor;
+  if(!color) return '';
+  const grad = custom.usernameGradient;
+  const gradColor = (typeof grad === 'string' && grad) ? grad
+    : (custom.usernameGradientColor || '#f3d97b');
+  let css = '';
+  if(grad){
+    css += `background:linear-gradient(90deg,${color},${gradColor});-webkit-background-clip:text;background-clip:text;color:transparent;`;
+  }else{
+    css += `color:${color};`;
+  }
+  if(custom.usernameGlow) css += `text-shadow:0 0 10px ${color},0 0 22px ${color};`;
+  return css;
+}
+function seatCustom(seatObj){
+  const c = (seatObj && seatObj.custom) || {};
+  const pick = k => (c[k] !== undefined && c[k] !== '' && c[k] !== null) ? c[k] : seatObj[k];
+  return {usernameColor:pick('usernameColor'), usernameGradient:pick('usernameGradient'),
+    usernameGradientColor:pick('usernameGradientColor'), usernameGlow:pick('usernameGlow')};
+}
+function nameHTML(name, custom, extra=''){
+  return `<span style="${esc(usernameStyle(custom))}" ${extra}>${esc(name)}</span>`;
+}
+
+/* رسومات SVG لصور وسط الطاولة الجاهزة (حسب معرّف/اسم الـ preset) */
+function presetSVG(idOrName){
+  const k = String(idOrName || '').toLowerCase();
+  const gold = '#f3d97b', gold2 = '#d4af37';
+  const wrap = inner => `<svg viewBox="0 0 100 100" fill="none" aria-hidden="true">${inner}</svg>`;
+  if(/crown|تاج|king|ملك/.test(k)) return wrap(`<path d="M12 72 L18 34 L38 54 L50 24 L62 54 L82 34 L88 72 Z" fill="${gold2}" stroke="${gold}" stroke-width="3" stroke-linejoin="round"/><rect x="12" y="74" width="76" height="9" rx="4" fill="${gold}"/><circle cx="18" cy="30" r="5" fill="${gold}"/><circle cx="50" cy="19" r="6" fill="${gold}"/><circle cx="82" cy="30" r="5" fill="${gold}"/>`);
+  if(/falcon|صقر|eagle|نسر|bird|طير/.test(k)) return wrap(`<path d="M50 14 C60 26 84 22 92 12 C88 34 74 44 60 46 L66 66 L54 56 L50 84 L46 56 L34 66 L40 46 C26 44 12 34 8 12 C16 22 40 26 50 14Z" fill="${gold2}" stroke="${gold}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="50" cy="34" r="5" fill="#073d27"/>`);
+  if(/palm|نخل|tree|شجر/.test(k)) return wrap(`<path d="M50 92 C48 66 48 48 52 34" stroke="${gold2}" stroke-width="7" stroke-linecap="round"/><path d="M52 34 C38 18 20 16 8 26 M52 34 C44 14 30 6 16 10 M52 34 C58 13 72 5 86 10 M52 34 C66 19 84 17 94 27 M52 34 C50 16 56 6 66 2" stroke="${gold}" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="45" cy="40" r="5" fill="${gold}"/><circle cx="59" cy="40" r="5" fill="${gold}"/>`);
+  if(/coffee|dallah|قهوة|دلة|finjan|فنجان/.test(k)) return wrap(`<path d="M38 88 L42 52 C34 44 30 30 38 18 L46 8 L50 20 C60 28 62 42 56 52 L60 88 Z" fill="${gold2}" stroke="${gold}" stroke-width="2.5" stroke-linejoin="round"/><path d="M56 40 C70 36 80 44 84 56 C74 54 64 52 57 50" fill="${gold}"/><path d="M40 62 C30 60 22 66 20 76 C28 74 36 72 41 70" fill="${gold}"/><rect x="34" y="88" width="30" height="6" rx="3" fill="${gold}"/>`);
+  if(/sword|سيف|dagger|خنجر/.test(k)) return wrap(`<path d="M50 4 L57 20 L54 66 L46 66 L43 20 Z" fill="${gold}" stroke="${gold2}" stroke-width="2"/><rect x="28" y="68" width="44" height="8" rx="4" fill="${gold2}"/><rect x="45" y="76" width="10" height="16" rx="4" fill="${gold2}"/><circle cx="50" cy="96" r="4" fill="${gold}"/>`);
+  if(/moon|هلال|star|نجم|night|ليل/.test(k)) return wrap(`<path d="M66 10 A42 42 0 1 0 66 90 A34 34 0 1 1 66 10Z" fill="${gold2}" stroke="${gold}" stroke-width="2.5"/><path d="M74 22 l3.5 8 8.5 1 -6.2 5.8 1.7 8.4 -7.5-4.2 -7.5 4.2 1.7-8.4 -6.2-5.8 8.5-1Z" fill="${gold}"/>`);
+  if(/diamond|ألماس|gem|جوهر/.test(k)) return wrap(`<path d="M28 22 H72 L90 44 L50 90 L10 44Z" fill="rgba(243,217,123,.28)" stroke="${gold}" stroke-width="3" stroke-linejoin="round"/><path d="M10 44 H90 M28 22 L40 44 L50 90 M72 22 L60 44 L50 90 M40 44 H60" stroke="${gold}" stroke-width="2" fill="none"/>`);
+  if(/card|ورق|spade|سبيت|ace/.test(k)) return wrap(`<rect x="24" y="12" width="52" height="76" rx="9" fill="#fffef8" stroke="${gold2}" stroke-width="3" transform="rotate(-8 50 50)"/><text x="50" y="66" font-size="46" text-anchor="middle" fill="#1c1c22">♠</text>`);
+  if(/lion|أسد|tiger|نمر/.test(k)) return wrap(`<circle cx="50" cy="50" r="34" fill="rgba(212,175,55,.3)" stroke="${gold}" stroke-width="3"/><path d="M50 8 l6 12 13-6-2 14 14 1-8 11 12 7-13 6 6 13-14-3-2 14-8-11-8 11-2-14-14 3 6-13-13-6 12-7-8-11 14-1-2-14 13 6Z" fill="none" stroke="${gold2}" stroke-width="3" stroke-linejoin="round"/><circle cx="40" cy="46" r="4" fill="${gold}"/><circle cx="60" cy="46" r="4" fill="${gold}"/><path d="M42 64 Q50 70 58 64" stroke="${gold}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`);
+  if(/camel|جمل|desert|صحراء/.test(k)) return wrap(`<path d="M14 66 C24 50 34 46 42 52 C46 40 58 38 64 48 L78 34 L86 40 L74 56 C80 64 80 72 76 78 L70 78 L66 66 L34 66 L30 80 L24 80 L22 68Z" fill="${gold2}" stroke="${gold}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="82" cy="36" r="3" fill="#073d27"/>`);
+  if(/ship|سفينة|sea|بحر|anchor|مرساة/.test(k)) return wrap(`<path d="M50 8 V74 M50 14 L76 52 H50 M50 24 L30 52 H50" stroke="${gold}" stroke-width="4" fill="none" stroke-linejoin="round"/><path d="M14 62 H86 L76 84 H26Z" fill="${gold2}"/>`);
+  if(/fire|نار|flame|لهب/.test(k)) return wrap(`<path d="M50 4 C58 24 78 34 78 58 A28 28 0 1 1 22 58 C22 40 36 32 40 18 C45 26 48 28 50 34 C52 24 50 14 50 4Z" fill="${gold2}" stroke="${gold}" stroke-width="2.5" stroke-linejoin="round"/><path d="M50 48 C56 58 62 62 62 72 A12 12 0 1 1 38 72 C38 62 46 58 50 48Z" fill="#fff3c4"/>`);
+  if(/rose|ورد|flower|زهر/.test(k)) return wrap(`<circle cx="50" cy="42" r="13" fill="${gold2}"/><circle cx="34" cy="54" r="11" fill="${gold}"/><circle cx="66" cy="54" r="11" fill="${gold}"/><circle cx="50" cy="62" r="11" fill="${gold2}"/><path d="M50 72 V94 M50 84 C40 80 34 84 30 92 C40 94 47 90 50 84 M50 84 C60 80 66 84 70 92 C60 94 53 90 50 84" stroke="${gold}" stroke-width="4" fill="none" stroke-linecap="round"/>`);
+  // افتراضي: شعار درع ذهبي بحرف الاسم
+  const letter = esc(String(idOrName || 'ف').trim().charAt(0) || 'ف');
+  return wrap(`<path d="M50 6 L86 18 V48 C86 72 70 86 50 96 C30 86 14 72 14 48 V18Z" fill="rgba(212,175,55,.22)" stroke="${gold}" stroke-width="3.5" stroke-linejoin="round"/><text x="50" y="66" font-size="42" font-weight="800" text-anchor="middle" fill="${gold}">${letter}</text>`);
+}
+function centerEmblemHTML(centerImage, opacity, size){
+  if(!centerImage) return '';
+  const op = opacity == null ? 0.9 : (opacity > 1 ? opacity/100 : opacity);
+  let pct = size == null ? 34 : (size <= 1 ? size*100 : size);
+  pct = Math.max(12, Math.min(85, pct));
+  const style = `width:min(${pct}%,340px);aspect-ratio:1;opacity:${Math.max(0.05,Math.min(1,op))}`;
+  const img = String(centerImage);
+  if(/^data:image\//i.test(img) || /^https?:\/\//i.test(img)){
+    return `<div class="center-emblem" style="${style}"><img src="${esc(img)}" alt=""></div>`;
+  }
+  const preset = (cfg().centerPresets || []).find(p => String(p.id) === img || String(p.name) === img);
+  const label = preset ? preset.name : '';
+  return `<div class="center-emblem" style="${style}">${presetSVG(preset ? (preset.id + ' ' + preset.name) : img)}${label?`<span class="emblem-name">${esc(label)}</span>`:''}</div>`;
+}
+
+/* ---------------- اللاعب والحالة ---------------- */
+function savePlayer(p){
+  if(!p) return;
+  state.player = p;
+  if(p.token){ state.token = p.token; LS.set('token', p.token); }
+  if(p.name){ state.name = p.name; LS.set('name', p.name); }
+}
+function absorbState(data){
+  if(!data || typeof data !== 'object') return;
+  if(data.config){ state.config = data.config; applyThemeAndFont(); }
+  if(data.player) savePlayer(data.player);
+  if(Array.isArray(data.privateRooms)) state.privateRooms = data.privateRooms;
+  const room = data.room || (data.state && (data.state.room || (data.state.seats ? data.state : null)))
+    || (data.seats ? data : null);
+  if(room){
+    state.room = room;
+    if(room.id){ state.roomId = room.id; LS.set('roomId', room.id); }
+    if(room.game) handleEvents(room.game.events);
+  }
+}
+async function loadConfig(){
+  const c = await api('/api/config');
+  state.config = c; applyThemeAndFont();
+  return c;
+}
+async function ensurePlayer(name){
+  const body = { name: name || state.name || 'لاعب' };
+  if(state.token) body.token = state.token;
+  const data = await api('/api/player', {method:'POST', body});
+  savePlayer(data.player || data);
+  return state.player;
+}
+async function fetchState(){
+  const q = new URLSearchParams();
+  if(state.token) q.set('token', state.token);
+  if(state.view === 'room' && state.roomId) q.set('roomId', state.roomId);
+  const data = await api('/api/state?' + q.toString());
+  absorbState(data);
+  return data;
+}
+
+/* ---------------- الصفحة الرئيسية ---------------- */
+function soundControlsHTML(){
+  const s = state.sound;
+  return `<div class="vol-row" style="min-width:190px">
+    <button class="icon-btn" id="muteBtn" title="${s.muted?'تشغيل الصوت':'كتم الصوت'}" aria-label="الصوت">${s.muted?'🔇':'🔊'}</button>
+    <input type="range" id="volRange" min="0" max="100" value="${Math.round(s.volume*100)}" aria-label="مستوى الصوت">
+  </div>`;
+}
+function bindSoundControls(root=document){
+  const m = $('#muteBtn', root), v = $('#volRange', root);
+  if(m) m.onclick = () => {
+    state.sound.muted = !state.sound.muted; LS.set('muted', state.sound.muted);
+    m.textContent = state.sound.muted ? '🔇' : '🔊';
+    if(!state.sound.muted){ ensureAudio(); SFX.click(); }
+    if(state.sound.muted && 'speechSynthesis' in window) speechSynthesis.cancel();
+  };
+  if(v) v.oninput = () => {
+    state.sound.volume = (+v.value)/100; LS.set('volume', state.sound.volume);
+  };
+}
+function footerHTML(){
+  return `<footer><span class="suits">♠ ♥ ♦ ♣</span>${esc(txt('footer','جميع الحقوق محفوظة لـ زاهر الفيفي'))}</footer>`;
+}
+function maintenanceHTML(){
+  return `<div class="wrap"><div class="panel maintenance">
+    <div class="big">🛠️</div>
+    <h2>${esc(txt('maintenanceTitle','الموقع في وضع الصيانة'))}</h2>
+    <p>${esc(cfg().maintenanceMessage || txt('maintenance','نقوم ببعض التحسينات حالياً، عد إلينا قريباً بإذن الله.'))}</p>
+    ${footerHTML()}
+  </div></div>`;
+}
+function nameGateHTML(){
+  return `<div class="wrap">
+    <div class="topbar"><div class="brand"><span class="suits">♠♥</span>
+      <div><h1>${esc(txt('title', txt('appName','بلوت فزاع')))}</h1>
+      <div class="sub">${esc(txt('subtitle', txt('tagline','بلوت سعودي أصيل… الحكم والصن على أصوله')))}</div></div></div>
+      ${soundControlsHTML()}</div>
+    <div class="panel" style="max-width:520px;margin:6vh auto 0;text-align:center">
+      <div style="font-size:52px">🃏</div>
+      <h2>${esc(txt('welcome','حياك الله في مجلس البلوت'))}</h2>
+      <p style="color:var(--muted);line-height:1.9">${esc(txt('welcomeText','اختر اسمك وابدأ اللعب فوراً، أو اجمع ربعك في غرفة خاصة.'))}</p>
+      <form id="nameForm" style="display:flex;gap:9px;margin-top:16px">
+        <input type="text" id="nameInput" maxlength="24" placeholder="اسمك في المجلس…" value="${esc(state.name)}" style="flex:1" autocomplete="nickname">
+        <button class="btn gold" type="submit">دخول ♠</button>
+      </form>
+    </div>${footerHTML()}</div>`;
+}
+function privateRoomsHTML(){
+  const list = state.privateRooms || [];
+  if(!list.length) return `<div class="empty">لا توجد غرف خاصة مفتوحة الآن.<br>احجز غرفتك واجمع ربعك 👑</div>`;
+  return list.map(r => {
+    const exp = r.expiresAt ? fmtWhen(r.expiresAt) : '';
+    return `<div class="room-row">
+      <div style="min-width:0">
+        <div class="rn">${r.locked?'🔒':'🔓'} ${esc(r.name || 'غرفة خاصة')}</div>
+        <div class="rm">صاحبها: ${esc(r.ownerName || '—')} · اللاعبون: ${esc(r.playersCount ?? '—')}/4${exp?` · تنتهي: ${esc(exp)}`:''}</div>
+      </div>
+      <button class="btn small ${r.locked?'ghost':'gold'}" data-join-private="${esc(r.id)}">${r.locked?'برمز دعوة':'دخول'}</button>
+    </div>`;
+  }).join('');
+}
+function fmtWhen(v){
+  let t = typeof v === 'number' ? (v < 1e12 ? v*1000 : v) : Date.parse(v);
+  if(!t || isNaN(t)) return String(v);
+  const diff = t - Date.now();
+  const time = new Date(t).toLocaleTimeString('ar-SA',{hour:'numeric',minute:'2-digit'});
+  if(diff <= 0) return 'انتهت';
+  const mins = Math.round(diff/60000);
+  if(mins < 60) return `بعد ${mins} دقيقة (${time})`;
+  const hrs = Math.floor(mins/60);
+  return `بعد ${hrs} ساعة و${mins%60} دقيقة (${time})`;
+}
+function homeHTML(){
+  const p = state.player || {};
+  const coinsOn = cfg().coinsEnabled !== false && sectionOn('coins');
+  const vipOn = cfg().vipEnabled !== false && sectionOn('vip');
+  const privCost = settingNum(['privateRoomCost','privateCost','roomCost','privateRoomPrice','roomPrice','private','room']);
+  const custom = p.custom || {};
+  const stats = p.stats || {};
+  const statsLine = (stats.wins != null || stats.games != null || stats.matches != null)
+    ? `المباريات: ${stats.games ?? stats.matches ?? 0} · الفوز: ${stats.wins ?? 0}${stats.losses!=null?` · الخسارة: ${stats.losses}`:''}`
+    : txt('playerHint','جاهز للفزعة؟ اختر طريقة لعبك');
+  return `<div class="wrap">
+    <div class="topbar">
+      <div class="brand"><span class="suits">♠♥</span>
+        <div><h1>${esc(txt('title', txt('appName','بلوت فزاع')))}</h1>
+        <div class="sub">${esc(txt('subtitle', txt('tagline','بلوت سعودي أصيل… الحكم والصن على أصوله')))}</div></div>
+      </div>
+      <div class="top-actions">${soundControlsHTML()}</div>
+    </div>
+
+    <div class="panel player-card">
+      <div class="player-id">
+        <div class="avatar">${esc((p.name||'؟').trim().charAt(0))}${p.vip?'<span style="position:absolute"></span>':''}</div>
+        <div>
+          <div class="player-name">${nameHTML(p.name || state.name, custom)} ${p.vip?'<span title="VIP">👑</span>':''}</div>
+          <div class="player-meta">${esc(statsLine)}</div>
+          <form class="name-edit" id="renameForm" style="margin-top:9px">
+            <input type="text" id="renameInput" maxlength="24" value="${esc(p.name||state.name)}" aria-label="اسم اللاعب" style="padding:8px 12px;font-size:14px">
+            <button class="btn small ghost" type="submit">حفظ الاسم</button>
+          </form>
+        </div>
+      </div>
+      <div class="wallet">
+        ${coinsOn?`<span class="chip" title="محفظة الكوينز">🪙 ${esc(p.coins ?? 0)}</span>`:''}
+        ${vipOn ? (p.vip
+          ? `<span class="chip vip">👑 VIP</span>`
+          : `<span class="chip dim">👑 لست VIP</span>`) : ''}
+      </div>
+    </div>
+    ${p.banned?`<div class="panel" style="margin-bottom:16px;border-color:#e08a76;text-align:center">
+      <h2 style="color:#ffb59d">🚫 حسابك موقوف</h2>
+      <p style="color:var(--muted);line-height:1.9">${esc(txt('banned','تم إيقاف حسابك من الإدارة، تواصل معنا إن ظننت أن هذا خطأ.'))}</p></div>`:''}
+
+    <div class="modes">
+      <button class="panel mode-card" id="instantBtn" ${p.banned?'disabled':''}>
+        <span class="ico">⚡</span><span class="t">${esc(txt('playInstant','لعب فوري'))}</span>
+        <span class="d">${esc(txt('playInstantDesc','ادخل طاولة مباشرة، والبوتات تكمّل المقاعد الناقصة.'))}</span>
+      </button>
+      <div class="panel mode-card">
+        <span class="ico">👥</span><span class="t">${esc(txt('friendRoom','غرفة أصدقاء'))}</span>
+        <span class="d">${esc(txt('friendRoomDesc','أنشئ غرفة واحصل على رمز تشاركه مع ربعك.'))}</span>
+        <div class="row"><button class="btn gold" id="friendBtn" style="flex:1" ${p.banned?'disabled':''}>إنشاء غرفة ورمز</button></div>
+        <div class="row">
+          <input type="text" id="joinCode" class="code-input" maxlength="12" placeholder="رمز الغرفة" value="${esc(state.inviteCode)}" autocomplete="off">
+          <button class="btn" id="joinBtn" ${p.banned?'disabled':''}>انضمام</button>
+        </div>
+      </div>
+      ${sectionOn('privateRooms')?`<div class="panel mode-card">
+        <span class="ico">🏰</span><span class="t">${esc(txt('privateRoom','غرفة خاصة'))}</span>
+        <span class="d">${esc(txt('privateRoomDesc','احجز غرفة باسمك بالكوينز، وتحكّم بالقفل والطرد والتجديد.'))}
+        ${privCost!=null && coinsOn?`<br>الحجز: <b style="color:var(--gold2)">🪙 ${privCost}</b>`:''}</span>
+        <div class="row">
+          <input type="text" id="privateName" maxlength="32" placeholder="اسم الغرفة…">
+          <button class="btn gold" id="privateBtn" ${p.banned?'disabled':''}>حجز</button>
+        </div>
+      </div>`:''}
+    </div>
+
+    <div class="grid2">
+      ${sectionOn('privateRooms')?`<div class="panel">
+        <h2>🏰 ${esc(txt('privateRooms','الغرف الخاصة'))}</h2>
+        <div id="privateList">${privateRoomsHTML()}</div>
+        <p style="color:var(--muted);font-size:13px;line-height:1.8;margin:6px 0 0">الغرفة المقفلة 🔒 تحتاج رمز دعوة من صاحبها.</p>
+      </div>`:''}
+      <div class="panel">
+        <h2>📜 ${esc(txt('history','سجل المباريات'))}</h2>
+        <div id="historyBox"><div class="empty">جارٍ تحميل سجلك…</div></div>
+        <button class="btn small ghost" id="historyBtn">تحديث السجل</button>
+      </div>
+    </div>
+
+    ${vipOn?`<div class="panel" style="margin-bottom:16px" id="vipPanel">${vipPanelHTML()}</div>`:''}
+
+    ${sectionOn('howto')?`<div class="panel">
+      <h2>🃏 ${esc(txt('howtoTitle','شرح مختصر'))}</h2>
+      <div class="howto">${txt('howto','')
+        ? esc(txt('howto','')).replace(/\n/g,'<br>')
+        : `<b>الشراء:</b> تُكشف ورقة، ومن يشتري يختار <b>حكم</b> (لون الورقة المكشوفة هو الرابح) أو <b>صن</b> (بدون رابح، والنقاط مضاعفة). إن مرّ الجميع، يأتي <b>الحكم الثاني</b> باختيار أي لون آخر، أو صن، أو بسّ وتُعاد التوزيعة.<br>
+           <b>اللعب:</b> اتبع لون الورقة الأولى إن عندك منه، وإلا اقطع بالرابح في الحكم. الأوراق المسموحة لك تلمع، وغيرها باهتة.<br>
+           <b>المشاريع:</b> سرى، خمسين، مية، أربعمية، وبلوت (الشايب والبنت من الرابح) تُعلن وتُحسب لفريقها.<br>
+           <b>الفوز:</b> كل شوط نقاطه لفائزه، وأول فريق يصل <b>152</b> يأخذ القهوة ☕ ويفوز بالمباراة.`}
+      </div>
+    </div>`:''}
+    ${footerHTML()}
+  </div>`;
+}
+
+/* ---------------- VIP والتخصيص ---------------- */
+function draftCustom(){
+  const c = (state.player && state.player.custom) || {};
+  return {
+    tableColor: c.tableColor || '',
+    centerImage: c.centerImage || '',
+    centerOpacity: c.centerOpacity == null ? 0.9 : (c.centerOpacity > 1 ? c.centerOpacity/100 : c.centerOpacity),
+    centerSize: c.centerSize == null ? 34 : (c.centerSize <= 1 ? Math.round(c.centerSize*100) : c.centerSize),
+    usernameColor: c.usernameColor || '',
+    usernameGradient: !!c.usernameGradient,
+    usernameGradientColor: (typeof c.usernameGradient === 'string' ? c.usernameGradient : c.usernameGradientColor) || '#f3d97b',
+    usernameGlow: !!c.usernameGlow
+  };
+}
+let vipDraft = null;
+function vipPanelHTML(){
+  const p = state.player || {};
+  if(!p.vip){
+    return `<h2>👑 ${esc(txt('vipTitle','مزايا VIP'))}</h2>
+      <div class="vip-lock">
+        <div class="big-ico">🔒👑</div>
+        <p style="margin:4px 0">${esc(txt('vipLocked','التخصيص خاص بأعضاء VIP: لون طاولتك، صورة وسطها، ولون اسمك المتدرّج المتوهّج يراه كل من في غرفتك.'))}</p>
+        <form id="redeemForm" style="display:flex;gap:9px;max-width:440px;margin:12px auto 0">
+          <input type="text" id="redeemCode" placeholder="رمز تفعيل VIP…" style="flex:1;text-align:center" autocomplete="off">
+          <button class="btn gold" type="submit">تفعيل 👑</button>
+        </form>
+      </div>`;
+  }
+  if(!vipDraft) vipDraft = draftCustom();
+  const d = vipDraft;
+  const tableColors = cfg().tableColors || [];
+  const userColors = cfg().usernameColors || [];
+  const presets = cfg().centerPresets || [];
+  const swatches = (list, current, attr) => list.map(c =>
+    `<div class="swatch-wrap"><button type="button" class="swatch ${String(current).toLowerCase()===String(c.value).toLowerCase()?'sel':''}"
+      style="background:${esc(c.value)}" data-${attr}="${esc(c.value)}" title="${esc(c.name||c.id)}"><span>${esc(c.name||c.id)}</span></button></div>`).join('');
+  return `<h2>👑 ${esc(txt('vipTitle','تخصيص VIP'))}</h2>
+    <p style="color:var(--muted);line-height:1.9;margin:0 0 6px">${esc(txt('vipDesc','تخصيصك يلوّن طاولة غرفتك وصورة وسطها لكل اللاعبين حين تكون المضيف/المالك، ولون اسمك يظهر دائماً بجانب مقعدك.'))}</p>
+
+    <div class="field"><label>🎨 لون الطاولة</label>
+      <div class="swatches">${swatches(tableColors, d.tableColor, 'table-color')}
+        <div class="swatch-wrap"><input type="color" id="tableColorFree" value="${esc(/^#[0-9a-f]{6}$/i.test(d.tableColor)?d.tableColor:'#0b5d3b')}" title="لون حر"><span style="display:block;font-size:10px;color:var(--muted);text-align:center">لون حر</span></div>
+      </div>
+    </div>
+
+    <div class="field"><label>🖼️ صورة وسط الطاولة</label>
+      <div class="preset-grid">
+        <button type="button" class="preset ${!d.centerImage?'sel':''}" data-preset="">
+          <span style="font-size:34px;line-height:46px">🚫</span>بدون صورة</button>
+        ${presets.map(pr => `<button type="button" class="preset ${String(d.centerImage)===String(pr.id)?'sel':''}" data-preset="${esc(pr.id)}">
+          ${presetSVG(pr.id + ' ' + (pr.name||''))}${esc(pr.name || pr.id)}</button>`).join('')}
+        ${/^data:image\//i.test(d.centerImage||'')?`<button type="button" class="preset sel" data-preset="__upload__">
+          <img src="${esc(d.centerImage)}" alt="">صورتك المرفوعة</button>`:''}
+      </div>
+      <label class="btn small ghost" style="display:inline-block">📷 رفع صورة من الجهاز
+        <input type="file" id="centerUpload" accept="image/*" class="hidden"></label>
+      <span style="color:var(--muted);font-size:12.5px"> تُصغّر تلقائياً قبل الحفظ.</span>
+    </div>
+
+    <div class="field"><label>شفافية الصورة <output id="opOut">${Math.round(d.centerOpacity*100)}٪</output></label>
+      <input type="range" id="centerOpacity" min="5" max="100" value="${Math.round(d.centerOpacity*100)}"></div>
+    <div class="field"><label>حجم الصورة <output id="szOut">${Math.round(d.centerSize)}٪</output></label>
+      <input type="range" id="centerSize" min="15" max="80" value="${Math.round(d.centerSize)}"></div>
+
+    <div class="field"><label>✨ لون اسمك</label>
+      <div class="swatches">${swatches(userColors, d.usernameColor, 'user-color')}
+        <div class="swatch-wrap"><input type="color" id="userColorFree" value="${esc(/^#[0-9a-f]{6}$/i.test(d.usernameColor)?d.usernameColor:'#f3d97b')}" title="لون حر"><span style="display:block;font-size:10px;color:var(--muted);text-align:center">لون حر</span></div>
+      </div>
+      <div class="toggle-row"><span>🌈 تدرّج لوني للاسم</span>
+        <span style="display:flex;align-items:center;gap:9px">
+          <input type="color" id="gradColor" value="${esc(/^#[0-9a-f]{6}$/i.test(d.usernameGradientColor)?d.usernameGradientColor:'#f3d97b')}" title="لون نهاية التدرج">
+          <label class="switch"><input type="checkbox" id="gradToggle" ${d.usernameGradient?'checked':''}><i></i></label>
+        </span></div>
+      <div class="toggle-row"><span>💡 توهّج الاسم</span>
+        <label class="switch"><input type="checkbox" id="glowToggle" ${d.usernameGlow?'checked':''}><i></i></label></div>
+      <div class="preview-name" id="namePreview" style="margin-top:12px"></div>
+    </div>
+
+    <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:8px">
+      <button class="btn gold" id="saveCustomBtn" style="flex:1;min-width:170px">حفظ التخصيص 👑</button>
+      <button class="btn ghost" id="resetCustomBtn">إعادة الافتراضي</button>
+    </div>`;
+}
+function refreshNamePreview(){
+  const el = $('#namePreview'); if(!el || !vipDraft) return;
+  const d = vipDraft;
+  el.innerHTML = nameHTML((state.player&&state.player.name)||state.name||'اسمك', {
+    usernameColor:d.usernameColor,
+    usernameGradient: d.usernameGradient ? d.usernameGradientColor : false,
+    usernameGlow:d.usernameGlow
+  }) + ' 👑';
+}
+function bindVipPanel(root=document){
+  const redeem = $('#redeemForm', root);
+  if(redeem) redeem.onsubmit = async e => {
+    e.preventDefault();
+    const code = $('#redeemCode').value.trim();
+    if(!code) return toast('أدخل رمز التفعيل أولاً');
+    try{
+      const data = await api('/api/vip/redeem', {method:'POST', body:{token:state.token, code}});
+      absorbState(data);
+      if(data.player) savePlayer(data.player);
+      if(state.player && !state.player.vip) await fetchState();
+      vipDraft = null; SFX.coins();
+      toast('مبروك! تم تفعيل VIP 👑', true);
+      render();
+    }catch(err){ SFX.error(); toast(errText(err,'رمز التفعيل غير صحيح')); }
+  };
+  if(!state.player || !state.player.vip) return;
+  if(!vipDraft) vipDraft = draftCustom();
+  const d = vipDraft;
+  root.querySelectorAll('[data-table-color]').forEach(b => b.onclick = () => {
+    d.tableColor = b.dataset.tableColor; SFX.click(); rerenderVip(root);
+  });
+  root.querySelectorAll('[data-user-color]').forEach(b => b.onclick = () => {
+    d.usernameColor = b.dataset.userColor; SFX.click(); rerenderVip(root);
+  });
+  root.querySelectorAll('[data-preset]').forEach(b => b.onclick = () => {
+    if(b.dataset.preset !== '__upload__') d.centerImage = b.dataset.preset;
+    SFX.click(); rerenderVip(root);
+  });
+  const tcf = $('#tableColorFree', root);
+  if(tcf) tcf.oninput = () => { d.tableColor = tcf.value; };
+  const ucf = $('#userColorFree', root);
+  if(ucf) ucf.oninput = () => { d.usernameColor = ucf.value; refreshNamePreview(); };
+  const gc = $('#gradColor', root);
+  if(gc) gc.oninput = () => { d.usernameGradientColor = gc.value; refreshNamePreview(); };
+  const gt = $('#gradToggle', root);
+  if(gt) gt.onchange = () => { d.usernameGradient = gt.checked; refreshNamePreview(); };
+  const gl = $('#glowToggle', root);
+  if(gl) gl.onchange = () => { d.usernameGlow = gl.checked; refreshNamePreview(); };
+  const op = $('#centerOpacity', root);
+  if(op) op.oninput = () => { d.centerOpacity = (+op.value)/100; $('#opOut').textContent = op.value + '٪'; };
+  const sz = $('#centerSize', root);
+  if(sz) sz.oninput = () => { d.centerSize = +sz.value; $('#szOut').textContent = sz.value + '٪'; };
+  const up = $('#centerUpload', root);
+  if(up) up.onchange = async () => {
+    const file = up.files && up.files[0];
+    if(!file) return;
+    try{
+      d.centerImage = await shrinkImage(file);
+      toast('تم تجهيز صورتك، لا تنسَ الحفظ 📷', true);
+      rerenderVip(root);
+    }catch(err){ toast('تعذّرت قراءة الصورة، جرّب صورة أخرى'); }
+  };
+  const save = $('#saveCustomBtn', root);
+  if(save) save.onclick = async () => {
+    save.disabled = true;
+    try{
+      const custom = {
+        tableColor: d.tableColor || '',
+        centerImage: d.centerImage || '',
+        centerOpacity: d.centerOpacity,
+        centerSize: d.centerSize,
+        usernameColor: d.usernameColor || '',
+        usernameGradient: !!d.usernameGradient,
+        usernameGradientColor: d.usernameGradientColor || '',
+        usernameGlow: !!d.usernameGlow
+      };
+      const data = await api('/api/customize', {method:'POST', body:{token:state.token, custom}});
+      absorbState(data);
+      if(data.player) savePlayer(data.player);
+      else if(state.player) state.player.custom = custom;
+      vipDraft = draftCustom(); SFX.coins();
+      toast('تم حفظ تخصيصك 👑', true);
+      render();
+    }catch(err){ SFX.error(); toast(errText(err,'تعذّر حفظ التخصيص')); }
+    save.disabled = false;
+  };
+  const reset = $('#resetCustomBtn', root);
+  if(reset) reset.onclick = () => {
+    vipDraft = {tableColor:'',centerImage:'',centerOpacity:0.9,centerSize:34,
+      usernameColor:'',usernameGradient:false,usernameGradientColor:'#f3d97b',usernameGlow:false};
+    rerenderVip(root);
+  };
+  refreshNamePreview();
+}
+function rerenderVip(root=document){
+  const panel = $('#vipPanel', root) || $('#vipPanel');
+  if(panel){ panel.innerHTML = vipPanelHTML(); bindVipPanel(panel); }
+}
+function shrinkImage(file){
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      try{
+        let maxSide = 512, quality = 0.82, out = '';
+        for(let attempt=0; attempt<4; attempt++){
+          const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+          const w = Math.max(1, Math.round(img.width*scale));
+          const h = Math.max(1, Math.round(img.height*scale));
+          const cv = document.createElement('canvas'); cv.width=w; cv.height=h;
+          cv.getContext('2d').drawImage(img,0,0,w,h);
+          out = cv.toDataURL('image/jpeg', quality);
+          if(out.length < 380000) break;
+          maxSide = Math.round(maxSide*0.7); quality -= 0.14;
+        }
+        URL.revokeObjectURL(url);
+        resolve(out);
+      }catch(e){ URL.revokeObjectURL(url); reject(e); }
+    };
+    img.onerror = e => { URL.revokeObjectURL(url); reject(e); };
+    img.src = url;
+  });
+}
+
+/* ---------------- سجل المباريات ---------------- */
+async function loadHistory(){
+  const box = $('#historyBox'); if(!box) return;
+  try{
+    const data = await api('/api/history?token=' + encodeURIComponent(state.token));
+    const list = Array.isArray(data) ? data : (data.history || data.matches || data.items || []);
+    if(!list.length){ box.innerHTML = `<div class="empty">لا مباريات بعد… أول قهوة بانتظارك ☕</div>`; return; }
+    box.innerHTML = `<table class="hist"><thead><tr><th>التاريخ</th><th>النتيجة</th><th>النقاط</th></tr></thead><tbody>${
+      list.slice(0,15).map(h => {
+        const when = h.date || h.createdAt || h.finishedAt || h.at || '';
+        const won = h.won ?? h.win ?? h.result;
+        const res = won === true || won === 'win' || won === 'فوز' ? '🏆 فوز'
+          : won === false || won === 'lose' || won === 'خسارة' ? 'خسارة'
+          : esc(h.resultText || h.outcome || (won != null ? won : '—'));
+        const score = h.scoreText || (h.myScore != null ? `${h.myScore} - ${h.theirScore ?? h.opponentScore ?? ''}`
+          : (Array.isArray(h.scores) ? h.scores.join(' - ') : (h.score ?? '—')));
+        const date = when ? new Date(typeof when==='number' && when<1e12 ? when*1000 : when)
+          .toLocaleDateString('ar-SA',{day:'numeric',month:'short'}) : '—';
+        return `<tr><td>${esc(date)}</td><td>${res}</td><td>${esc(score)}</td></tr>`;
+      }).join('')}</tbody></table>`;
+  }catch(e){
+    box.innerHTML = `<div class="empty">تعذّر تحميل السجل حالياً.</div>`;
+  }
+}
+
+/* ---------------- إنشاء/انضمام الغرف ---------------- */
+async function createRoom(mode, roomName){
+  if(state.busy) return; state.busy = true;
+  try{
+    ensureAudio();
+    const body = {token:state.token, mode};
+    if(roomName) body.roomName = roomName;
+    const data = await api('/api/rooms', {method:'POST', body});
+    absorbState(data);
+    if(data.roomId){ state.roomId = data.roomId; LS.set('roomId', data.roomId); }
+    if(!state.room && state.roomId) await fetchStateInRoom();
+    state.view = 'room'; state.eventsPrimed = false; state.seenEvents.clear();
+    state.lastRoomHash = ''; SFX.bid();
+    render();
+  }catch(e){ SFX.error(); toast(errText(e,'تعذّر إنشاء الغرفة')); }
+  state.busy = false;
+}
+async function fetchStateInRoom(){
+  const q = new URLSearchParams({token:state.token, roomId:state.roomId});
+  absorbState(await api('/api/state?' + q.toString()));
+}
+async function joinRoom(code, opts={}){
+  code = String(code || '').trim().toUpperCase();
+  if(!code){ if(!opts.quiet) toast('أدخل رمز الغرفة أولاً'); return false; }
+  if(state.busy) return false; state.busy = true;
+  try{
+    ensureAudio();
+    const data = await api('/api/rooms/join', {method:'POST', body:{token:state.token, code}});
+    absorbState(data);
+    if(data.roomId){ state.roomId = data.roomId; LS.set('roomId', data.roomId); }
+    if(!state.room && state.roomId) await fetchStateInRoom();
+    state.view = 'room'; state.eventsPrimed = false; state.seenEvents.clear();
+    state.lastRoomHash = ''; state.inviteCode = '';
+    history.replaceState(null,'',location.pathname);
+    if(!opts.quiet) toast('حياك الله في الغرفة 🃏', true);
+    render();
+    state.busy = false;
+    return true;
+  }catch(e){ if(!opts.quiet){ SFX.error(); toast(errText(e,'تعذّر الانضمام، تأكد من الرمز')); } }
+  state.busy = false;
+  return false;
+}
+async function joinPrivateFromList(room){
+  if(!room) return;
+  if(room.locked){
+    const code = prompt('هذه الغرفة مقفلة 🔒\nأدخل رمز الدعوة:');
+    if(code) joinRoom(code);
+  }else if(room.code){
+    joinRoom(room.code);
+  }else if(!(await joinRoom(room.id, {quiet:true}))){
+    const code = prompt('أدخل رمز دعوة الغرفة:');
+    if(code) joinRoom(code);
+  }
+}
+function bindHome(){
+  bindSoundControls();
+  bindVipPanel();
+  const nf = $('#nameForm');
+  if(nf) nf.onsubmit = async e => {
+    e.preventDefault();
+    const name = $('#nameInput').value.trim();
+    if(!name) return toast('اكتب اسمك أولاً ✍️');
+    state.name = name; LS.set('name', name);
+    try{ ensureAudio(); await ensurePlayer(name); await fetchState(); render(); }
+    catch(err){ toast(errText(err,'تعذّر الدخول، حاول مرة أخرى')); }
+  };
+  const rf = $('#renameForm');
+  if(rf) rf.onsubmit = async e => {
+    e.preventDefault();
+    const name = $('#renameInput').value.trim();
+    if(!name) return toast('الاسم لا يكون فارغاً');
+    try{ await ensurePlayer(name); toast('تم حفظ اسمك ✅', true); render(); }
+    catch(err){ toast(errText(err,'تعذّر حفظ الاسم')); }
+  };
+  const ib = $('#instantBtn'); if(ib) ib.onclick = () => createRoom('instant');
+  const fb = $('#friendBtn'); if(fb) fb.onclick = () => createRoom('friend');
+  const jb = $('#joinBtn'); if(jb) jb.onclick = () => joinRoom($('#joinCode').value);
+  const jc = $('#joinCode');
+  if(jc) jc.addEventListener('keydown', e => { if(e.key==='Enter') joinRoom(jc.value); });
+  const pb = $('#privateBtn');
+  if(pb) pb.onclick = () => {
+    const name = $('#privateName').value.trim();
+    if(!name) return toast('سمِّ غرفتك الخاصة أولاً 🏰');
+    const cost = settingNum(['privateRoomCost','privateCost','roomCost','privateRoomPrice','roomPrice','private','room']);
+    const coins = state.player ? state.player.coins : null;
+    if(cost != null && coins != null && coins < cost)
+      return toast(`رصيدك لا يكفي 🪙 تحتاج ${cost} كوينز ورصيدك ${coins}.`);
+    createRoom('private', name);
+  };
+  document.querySelectorAll('[data-join-private]').forEach(b => b.onclick = () =>
+    joinPrivateFromList((state.privateRooms||[]).find(r => String(r.id) === b.dataset.joinPrivate)));
+  const hb = $('#historyBtn'); if(hb) hb.onclick = loadHistory;
+  if($('#historyBox')) loadHistory();
+}
+
+/* ---------------- الغرفة والطاولة ---------------- */
+function phaseOf(g){
+  const p = String((g && g.phase) || '').toLowerCase();
+  if(/bid|buy|شراء/.test(p)) return 'bidding';
+  if(/play|trick|لعب/.test(p)) return 'playing';
+  if(/round.*end|roundend|نتيجة.*شوط|شوط/.test(p)) return 'roundEnd';
+  if(/match.*end|matchend|finish|over|قهوة|نهاية/.test(p)) return 'matchEnd';
+  if(/wait|lobby|ready|انتظار/.test(p)) return 'waiting';
+  return p || 'waiting';
+}
+function pairValues(v){
+  if(v == null) return [0,0];
+  if(Array.isArray(v)) return [v[0] ?? 0, v[1] ?? 0];
+  if(typeof v === 'object'){
+    if(v.us != null || v.them != null) return [v.us ?? 0, v.them ?? 0];
+    if(v.team0 != null || v.team1 != null) return [v.team0 ?? 0, v.team1 ?? 0];
+    if(v.a != null || v.b != null) return [v.a ?? 0, v.b ?? 0];
+    return [v[0] ?? v['0'] ?? 0, v[1] ?? v['1'] ?? 0];
+  }
+  return [v,0];
+}
+function seatAt(room, seat){ return (room.seats || []).find(s => s.seat === seat) || null; }
+function seatName(room, seat){
+  const s = seatAt(room, seat);
+  return s ? (s.name || (s.isBot ? 'بوت' : 'لاعب')) : '—';
+}
+function contractText(g){
+  const c = g && g.contract;
+  if(!c || !c.type) return 'لم يُشترَ بعد';
+  const t = String(c.type).toLowerCase();
+  const isSun = /sun|صن/.test(t);
+  const sk = suitKey(c.suit);
+  const who = c.bidderSeat != null ? ` · المشتري: ${seatName(state.room, c.bidderSeat)}` : '';
+  return isSun ? `☀️ صن${who}` : `👑 حكم ${sk?SUITS[sk].sym+' '+SUITS[sk].name:''}${who}`;
+}
+function bidLabel(b){
+  const v = String((b && (b.bid ?? b.type ?? b.action)) || '').toLowerCase();
+  const sk = suitKey(b && b.suit);
+  if(/sun|صن/.test(v)) return '☀️ صن';
+  if(/pass|بس/.test(v)) return 'بسّ';
+  if(/hokm|حكم/.test(v)) return `👑 حكم${sk?' '+SUITS[sk].sym:''}`;
+  return v || '—';
+}
+function hostCustom(room){
+  const host = seatAt(room, room.hostSeat);
+  if(host && host.custom && (host.custom.tableColor || host.custom.centerImage)) return host.custom;
+  const owner = (room.seats||[]).find(s => room.ownerId != null && String(s.playerId ?? s.id ?? '') === String(room.ownerId));
+  if(owner && owner.custom) return owner.custom;
+  if(host && host.custom) return host.custom;
+  return {};
+}
+function tableStyle(room){
+  const c = hostCustom(room);
+  if(!c.tableColor) return '';
+  return `background:radial-gradient(ellipse at 50% 42%, rgba(255,255,255,.16), transparent 55%),` +
+    `radial-gradient(ellipse at 50% 50%, ${c.tableColor} 0%, ${c.tableColor} 55%, rgba(0,0,0,.55) 130%)`;
+}
+function relPos(mySeat, seat){
+  const d = ((seat - mySeat) % 4 + 4) % 4;
+  return ['bottom','right','top','left'][d];
+}
+function seatHTML(room, seatObj){
+  const g = room.game || {};
+  const mySeat = room.mySeat ?? 0;
+  const pos = relPos(mySeat, seatObj.seat);
+  const empty = !seatObj.name && !seatObj.isBot;
+  const isTurn = g.turn === seatObj.seat && ['bidding','playing'].includes(phaseOf(g));
+  const isDealer = g.dealer === seatObj.seat;
+  const isHost = room.hostSeat === seatObj.seat;
+  const iAmOwner = state.player && room.ownerId != null && String(room.ownerId) === String(state.player.id);
+  const canKick = iAmOwner && seatObj.seat !== mySeat && !empty;
+  const backs = (!empty && seatObj.seat !== mySeat && seatObj.cardsCount > 0)
+    ? `<div class="backs">${'<span class="back"></span>'.repeat(Math.min(8, seatObj.cardsCount))}</div>` : '';
+  return `<div class="seat pos-${pos} ${empty?'empty-seat':''} ${isTurn?'turn':''}">
+    ${canKick?`<button class="kick" data-kick="${seatObj.seat}" title="طرد ${esc(seatObj.name||'')}" aria-label="طرد">✕</button>`:''}
+    <div class="ava">${empty?'؟':esc((seatObj.name||'ب').trim().charAt(0))}
+      ${seatObj.vip?'<span class="crown" title="VIP">👑</span>':''}
+      ${!empty && seatObj.connected === false?'<span class="off" title="غير متصل"></span>':''}
+    </div>
+    <div class="sname">${empty?'مقعد فارغ':nameHTML(seatObj.name || (seatObj.isBot?'بوت':'لاعب'), seatCustom(seatObj))}${seatObj.isBot?' 🤖':''}</div>
+    <div class="smeta">${seatObj.seat===mySeat?'أنت':(seatObj.team != null && seatAt(room,mySeat) && seatObj.team===seatAt(room,mySeat).team?'شريكك':'خصم')}
+      ${isHost?' · المضيف':''}${isDealer?' · الموزّع':''}${!empty && seatObj.cardsCount!=null?` · 🃏 ${seatObj.cardsCount}`:''}
+      ${seatObj.connected===false?' · منقطع':''}</div>
+    ${backs}
+  </div>`;
+}
+function trickHTML(room){
+  const g = room.game || {};
+  const trick = Array.isArray(g.trick) ? g.trick : [];
+  if(!trick.length) return '';
+  const mySeat = room.mySeat ?? 0;
+  return `<div class="trick">${trick.map(t => {
+    const pos = relPos(mySeat, t.seat);
+    return `<div class="tcard tp-${pos}">${cardHTML(t.card)}<span class="who">${esc(seatName(room,t.seat))}</span></div>`;
+  }).join('')}</div>`;
+}
+function handHTML(room){
+  const g = room.game || {};
+  const hand = [...(g.myHand || [])].sort((a,b) =>
+    (SUIT_ORDER[suitKey(a.suit)] ?? 9) - (SUIT_ORDER[suitKey(b.suit)] ?? 9) ||
+    (RANK_ORDER[rankLabel(a.rank)] ?? 9) - (RANK_ORDER[rankLabel(b.rank)] ?? 9));
+  if(!hand.length) return `<div class="hand"><div class="empty">لا أوراق في يدك الآن</div></div>`;
+  const myTurn = g.turn === room.mySeat && phaseOf(g) === 'playing';
+  const legal = Array.isArray(g.legalCards) ? g.legalCards.map(String) : [];
+  return `<div class="hand" role="group" aria-label="أوراقك">${hand.map((card,i) => {
+    const isLegal = !myTurn ? false : (legal.length ? legal.includes(String(card.id)) : true);
+    const cls = myTurn ? (isLegal ? 'playable' : 'illegal') : 'waiting';
+    const sk = suitKey(card.suit), s = sk ? SUITS[sk] : {sym:String(card.suit||'?'),red:false};
+    const r = rankLabel(card.rank);
+    return `<button type="button" class="card ${s.red?'red':''} ${cls}" data-play="${esc(card.id)}"
+      ${myTurn && isLegal ? '' : 'disabled'} style="z-index:${i+1}"
+      aria-label="العب ${esc(r)} ${esc(s.name||'')}${myTurn && !isLegal?' (غير مسموحة الآن)':''}">
+      <span class="inner">
+        <span class="corner">${esc(r)}<small>${esc(s.sym)}</small></span>
+        <span class="pip">${esc(s.sym)}</span>
+        <span class="corner flip">${esc(r)}<small>${esc(s.sym)}</small></span>
+      </span></button>`;
+  }).join('')}</div>`;
+}
+function projectsHTML(room){
+  const g = room.game || {};
+  const list = g.projectsAnnounced || [];
+  if(!list.length) return `<div class="line" style="color:var(--muted)">لا مشاريع معلنة بعد</div>`;
+  return list.map(pr => {
+    const seat = pr.seat ?? pr.playerSeat;
+    const name = pr.name || pr.type || pr.project || 'مشروع';
+    const pts = pr.points ?? pr.value ?? pr.score;
+    return `<div class="line">⭐ ${esc(name)}${seat!=null?` — ${esc(seatName(room,seat))}`:''}${pts!=null?` (${esc(pts)} نقطة)`:''}</div>`;
+  }).join('');
+}
+function lastTrickHTML(room){
+  const g = room.game || {};
+  const lt = g.lastTrick;
+  if(!lt) return `<div class="line" style="color:var(--muted)">لا يوجد شوط سابق بعد</div>`;
+  const cards = Array.isArray(lt) ? lt : (lt.trick || lt.cards || []);
+  const winner = Array.isArray(lt) ? null : (lt.winnerSeat ?? lt.winner);
+  if(!cards.length && winner == null) return `<div class="line" style="color:var(--muted)">لا يوجد شوط سابق بعد</div>`;
+  return `<div class="line">${cards.map(t => cardHTML(t.card || t)).join('')}</div>
+    ${winner!=null?`<div class="line">🏆 أخذه: <b>${esc(seatName(room,winner))}</b></div>`:''}`;
+}
+function roundHistoryHTML(room){
+  const g = room.game || {};
+  const list = g.roundHistory || [];
+  if(!list.length) return '';
+  const myTeam = (seatAt(room, room.mySeat ?? 0) || {}).team ?? ((room.mySeat ?? 0) % 2);
+  const rows = list.map((h,i) => {
+    const [a,b] = pairValues(h.scores ?? h.points ?? h);
+    const us = myTeam === 0 ? a : b, them = myTeam === 0 ? b : a;
+    const contract = h.contract ? contractText({contract:h.contract}) : (h.contractText || '');
+    return `<tr><td>${i+1}</td><td>${esc(contract)}</td><td>${esc(us)}</td><td>${esc(them)}</td></tr>`;
+  }).join('');
+  return `<div class="mini" style="margin-top:12px"><h3>📊 سجل الأشواط</h3>
+    <table class="hist"><thead><tr><th>الشوط</th><th>الشراء</th><th>نحن</th><th>هم</th></tr></thead>
+    <tbody>${rows}</tbody></table></div>`;
+}
+function turnText(room){
+  const g = room.game || {}, phase = phaseOf(g);
+  const mySeat = room.mySeat ?? 0;
+  if(room.status && /finish|closed|ended/i.test(room.status)) return 'انتهت هذه الغرفة';
+  if(phase === 'waiting'){
+    const filled = (room.seats||[]).filter(s => s.name || s.isBot).length;
+    return `بانتظار اكتمال المجلس… (${filled}/4)`;
+  }
+  if(phase === 'bidding'){
+    return g.turn === mySeat ? '🛒 دورك في الشراء… اشترِ أو بسّ'
+      : `🛒 الشراء عند ${seatName(room, g.turn)}…`;
+  }
+  if(phase === 'playing'){
+    return g.turn === mySeat ? '🎯 دورك! العب ورقة تلمع بالذهبي'
+      : `الدور على ${seatName(room, g.turn)}…`;
+  }
+  if(phase === 'roundEnd') return '🏁 انتهى الشوط';
+  if(phase === 'matchEnd') return '☕ انتهت المباراة — القهوة!';
+  return '';
+}
+function roomHTML(){
+  const room = state.room, g = room.game || {}, phase = phaseOf(g);
+  const mySeat = room.mySeat ?? 0;
+  const myTeam = (seatAt(room, mySeat) || {}).team ?? (mySeat % 2);
+  const [s0,s1] = pairValues(g.scores);
+  const us = myTeam === 0 ? s0 : s1, them = myTeam === 0 ? s1 : s0;
+  const [w0,w1] = pairValues(g.wonTricks);
+  const wonUs = myTeam === 0 ? w0 : w1, wonThem = myTeam === 0 ? w1 : w0;
+  const iAmOwner = state.player && room.ownerId != null && String(room.ownerId) === String(state.player.id);
+  const iAmHost = room.hostSeat === mySeat || iAmOwner;
+  const isPrivate = room.type === 'private';
+  const hc = hostCustom(room);
+  const seats = [0,1,2,3].map(i => seatAt(room,i) || {seat:i});
+  const showFaceUp = phase === 'bidding' && g.faceUp;
+  const votes = Array.isArray(room.rematchVotes) ? room.rematchVotes.length
+    : (room.rematchVotes && typeof room.rematchVotes === 'object' ? Object.keys(room.rematchVotes).length
+    : (room.rematchVotes || 0));
+  const iVoted = Array.isArray(room.rematchVotes) && room.rematchVotes.map(String).includes(String(mySeat));
+  return `<div class="room-wrap">
+    <div class="room-head">
+      <div class="room-title">${esc(room.name || (room.type==='private'?'🏰 غرفة خاصة':room.type==='friend'?'👥 غرفة أصدقاء':'⚡ لعب فوري'))}
+        ${room.code?`<span class="code" dir="ltr">${esc(room.code)}</span>`:''}
+        ${isPrivate?`<span style="font-size:13px;color:var(--muted)">${room.locked?'🔒 مقفلة':'🔓 مفتوحة'}${room.expiresAt?` · تنتهي ${esc(fmtWhen(room.expiresAt))}`:''}</span>`:''}
+      </div>
+      <div class="head-btns">
+        ${soundControlsHTML()}
+        ${room.code?`<button class="btn small ghost" id="shareBtn">📤 مشاركة الرمز</button>`:''}
+        ${cfg().vipEnabled !== false && sectionOn('vip')?`<button class="btn small ghost" id="vipBtn">👑 VIP</button>`:''}
+        <button class="btn small danger" id="leaveBtn">خروج</button>
+      </div>
+    </div>
+
+    <div class="score-strip">
+      <div class="score-box us"><div class="lbl">نحن ${wonUs?`· أكلات ${esc(wonUs)}`:''}</div><div class="val">${esc(us)}</div></div>
+      <div class="score-box info"><div class="lbl">الشراء</div><div class="val">${esc(contractText(g))}</div></div>
+      <div class="score-box them"><div class="lbl">هم ${wonThem?`· أكلات ${esc(wonThem)}`:''}</div><div class="val">${esc(them)}</div></div>
+    </div>
+
+    <div class="turn-bar"><span id="turnText">${esc(turnText(room))}</span>
+      <span class="timer hidden" id="timerBox">⏱️ <span id="timerVal"></span></span></div>
+
+    <div class="table-zone">
+      <div class="table" style="${esc(tableStyle(room))}">
+        ${centerEmblemHTML(hc.centerImage, hc.centerOpacity, hc.centerSize)}
+        ${showFaceUp?`<div class="faceup-zone">${cardHTML(g.faceUp)}
+          <div class="lbl">الورقة المكشوفة${g.bidRound?` · جولة الشراء ${esc(g.bidRound)}`:''}</div></div>`
+          : trickHTML(room)}
+      </div>
+      ${seats.map(s => seatHTML(room, s)).join('')}
+    </div>
+
+    ${handHTML(room)}
+
+    <div class="action-bar">
+      ${phase==='waiting' && iAmHost?`<button class="btn gold" id="startBtn">▶️ ابدأ اللعب</button>`:''}
+      ${phase==='waiting' && !iAmHost?`<span style="color:var(--muted);font-weight:700">المضيف يبدأ اللعب متى اكتمل المجلس…</span>`:''}
+      ${phase==='bidding' && g.turn===mySeat?`<button class="btn gold" id="openBidBtn">🛒 اشترِ / بسّ</button>`:''}
+      ${phase==='matchEnd'?`<button class="btn gold" id="rematchBtn" ${iVoted?'disabled':''}>
+        🔁 ${iVoted?'صوّتَّ للإعادة':'إعادة المباراة'} (${esc(votes)}/4)</button>`:''}
+      ${iAmOwner && isPrivate?`
+        <button class="btn small ghost" id="lockBtn">${room.locked?'🔓 فتح الغرفة':'🔒 قفل الغرفة'}</button>
+        <button class="btn small ghost" id="renewBtn">⏳ تجديد الغرفة</button>
+        <button class="btn small danger" id="closeRoomBtn">🗑️ إغلاق الغرفة</button>`:''}
+    </div>
+
+    <div class="info-cols">
+      <div class="mini"><h3>⭐ المشاريع المعلنة</h3>${projectsHTML(room)}</div>
+      <div class="mini"><h3>🃏 آخر أكلة</h3>${lastTrickHTML(room)}</div>
+      <div class="mini"><h3>🛒 الشراء</h3>
+        <div class="line">${esc(contractText(g))}</div>
+        ${Array.isArray(g.bids) && g.bids.length?`<div class="bids-log" style="justify-content:flex-start">${
+          g.bids.map(b => `<span>${esc(seatName(room, b.seat))}: ${esc(bidLabel(b))}</span>`).join('')}</div>`
+          : `<div class="line" style="color:var(--muted)">لا عروض شراء بعد</div>`}
+      </div>
+    </div>
+    ${roundHistoryHTML(room)}
+    ${footerHTML()}
+  </div>
+  ${bidOverlayHTML(room)}
+  ${resultOverlayHTML(room)}
+  <div id="vipModal"></div>`;
+}
+function bidOverlayHTML(room){
+  const g = room.game || {};
+  if(phaseOf(g) !== 'bidding' || g.turn !== room.mySeat || !state.showBid) return '';
+  const round = g.bidRound || 1;
+  const faceSuit = suitKey(g.faceUp && g.faceUp.suit);
+  if(round >= 2 && !state.bidSuit)
+    state.bidSuit = Object.keys(SUITS).find(k => k !== faceSuit) || 'spades';
+  const suitPick = round >= 2 ? `
+    <p style="text-align:center;color:var(--muted);margin:12px 0 0">الحكم الثاني: اختر لون الرابح</p>
+    <div class="suit-pick">${Object.entries(SUITS).map(([k,s]) =>
+      `<button type="button" class="${s.red?'red':''} ${state.bidSuit===k?'sel':''}" data-bid-suit="${k}"
+        aria-label="حكم ${esc(s.name)}">${s.sym}</button>`).join('')}</div>` : '';
+  return `<div class="overlay" id="bidOverlay"><div class="panel sheet" role="dialog" aria-label="الشراء">
+    <h2 style="text-align:center">🛒 دورك في الشراء ${round>=2?'— الحكم الثاني':''}</h2>
+    ${g.faceUp?`<div style="display:flex;justify-content:center">${cardHTML(g.faceUp)}</div>
+      <p style="text-align:center;color:var(--muted);margin:8px 0 0">الورقة المكشوفة: ${esc(rankLabel(g.faceUp.rank))} ${faceSuit?SUITS[faceSuit].sym+' '+SUITS[faceSuit].name:''}</p>`:''}
+    ${suitPick}
+    <div class="bid-grid">
+      <button class="btn gold bid-btn" data-bid="hokm">👑 حكم
+        <span class="d">${round>=2
+          ? 'الرابح: ' + (state.bidSuit?SUITS[state.bidSuit].sym+' '+SUITS[state.bidSuit].name:'')
+          : 'الرابح: ' + (faceSuit?SUITS[faceSuit].sym+' '+SUITS[faceSuit].name:'لون الورقة المكشوفة')}</span></button>
+      <button class="btn bid-btn" data-bid="sun">☀️ صن
+        <span class="d">بدون رابح · النقاط مضاعفة</span></button>
+      <button class="btn ghost bid-btn" data-bid="pass" style="grid-column:1/-1">بسّ
+        <span class="d">مرّر الشراء للي بعدك</span></button>
+    </div>
+    ${Array.isArray(g.bids) && g.bids.length?`<div class="bids-log">${
+      g.bids.map(b => `<span>${esc(seatName(room,b.seat))}: ${esc(bidLabel(b))}</span>`).join('')}</div>`:''}
+    <button class="btn small ghost" id="closeBidBtn" style="display:block;margin:16px auto 0">إغلاق (شاهد يدك)</button>
+  </div></div>`;
+}
+function winnerText(room, winner){
+  if(winner == null) return '';
+  const mySeat = room.mySeat ?? 0;
+  const myTeam = (seatAt(room,mySeat)||{}).team ?? (mySeat % 2);
+  // winner قد يكون مقعداً أو رقم فريق
+  let winTeam = winner;
+  if(typeof winner === 'object') winTeam = winner.team ?? winner.seat;
+  if(winTeam === mySeat) return '🎉 فزتم!';
+  const seatObj = seatAt(room, winTeam);
+  if(seatObj && seatObj.team != null) winTeam = seatObj.team;
+  else if(typeof winTeam === 'number' && winTeam > 1) winTeam = winTeam % 2;
+  return winTeam === myTeam ? '🎉 فزتم!' : 'خسرتم هذه المرة… الجايات أكثر 💪';
+}
+function resultOverlayHTML(room){
+  const g = room.game || {}, phase = phaseOf(g);
+  if(phase !== 'roundEnd' && phase !== 'matchEnd') return '';
+  const key = phase + ':' + JSON.stringify(g.scores) + ':' + (g.roundHistory||[]).length;
+  if(state.showResultFor === key) return '';
+  const isMatch = phase === 'matchEnd';
+  const winner = isMatch ? g.matchWinner : g.roundWinner;
+  const [s0,s1] = pairValues(g.scores);
+  const mySeat = room.mySeat ?? 0;
+  const myTeam = (seatAt(room,mySeat)||{}).team ?? (mySeat % 2);
+  const us = myTeam===0?s0:s1, them = myTeam===0?s1:s0;
+  const votes = Array.isArray(room.rematchVotes) ? room.rematchVotes.length : (room.rematchVotes || 0);
+  const iVoted = Array.isArray(room.rematchVotes) && room.rematchVotes.map(String).includes(String(mySeat));
+  return `<div class="overlay" id="resultOverlay"><div class="panel sheet" role="dialog">
+    <div class="result-hero">
+      <div class="big">${isMatch?'☕🏆':'🏁'}</div>
+      <h2>${isMatch ? esc(txt('matchEnd','القهوة! انتهت المباراة')) : esc(txt('roundEnd','انتهى الشوط'))}</h2>
+      <p style="font-size:19px;font-weight:800;color:var(--gold2)">${esc(winnerText(room, winner))}</p>
+      <p>النقاط — نحن: <b>${esc(us)}</b> · هم: <b>${esc(them)}</b><br>${esc(contractText(g))}</p>
+    </div>
+    <div class="info-cols">
+      <div class="mini"><h3>⭐ المشاريع</h3>${projectsHTML(room)}</div>
+      <div class="mini"><h3>🃏 آخر أكلة</h3>${lastTrickHTML(room)}</div>
+    </div>
+    ${roundHistoryHTML(room)}
+    <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:16px">
+      ${isMatch?`<button class="btn gold" id="rematchBtn2" ${iVoted?'disabled':''} style="flex:1">
+        🔁 ${iVoted?'صوّتَّ للإعادة':'إعادة المباراة'} (${esc(votes)}/4)</button>`:''}
+      <button class="btn ghost" id="closeResultBtn" style="flex:1">${isMatch?'مشاهدة الطاولة':'متابعة'}</button>
+      <button class="btn danger" id="leaveBtn2" style="flex:1">خروج</button>
+    </div>
+  </div></div>`;
+}
+
+/* ---------------- إجراءات الغرفة ---------------- */
+async function roomAction(action, extra={}, opts={}){
+  try{
+    ensureAudio();
+    const data = await api('/api/action', {method:'POST',
+      body:{token:state.token, roomId:state.roomId, action, ...extra}});
+    absorbState(data);
+    if(action === 'leave' || action === 'closeRoom'){
+      state.view = 'home'; state.room = null; state.roomId = '';
+      LS.del('roomId'); state.lastHomeHash = '';
+      toast(action === 'leave' ? 'طلعت من الغرفة، حياك أي وقت 👋' : 'تم إغلاق الغرفة 🗑️', true);
+      await fetchState().catch(()=>{});
+    }
+    state.lastRoomHash = '';
+    render();
+    return true;
+  }catch(e){
+    SFX.error();
+    if(!opts.quiet) toast(errText(e,'تعذّر تنفيذ الإجراء'));
+    return false;
+  }
+}
+function serverSuit(desiredKey){
+  // نرسل اللون بنفس صيغة الورقة المكشوفة إن أمكن (رمز/حرف/اسم) وإلا الاسم الإنجليزي
+  const face = state.room && state.room.game && state.room.game.faceUp;
+  const raw = face && face.suit;
+  if(raw && String(raw).length === 1 && SUITS[desiredKey]) return SUITS[desiredKey].sym;
+  return desiredKey;
+}
+async function doBid(bid){
+  const g = state.room.game || {};
+  const extra = {bid};
+  if(bid === 'hokm'){
+    const round = g.bidRound || 1;
+    if(round >= 2){
+      if(!state.bidSuit) return toast('اختر لون الحكم أولاً');
+      extra.suit = serverSuit(state.bidSuit);
+    }else if(g.faceUp && g.faceUp.suit){
+      extra.suit = g.faceUp.suit;
+    }
+  }
+  state.showBid = false;
+  if(await roomAction('bid', extra)) SFX.bid();
+}
+function bindRoom(){
+  bindSoundControls();
+  const room = state.room;
+  const on = (sel, fn) => { const el = $(sel); if(el) el.onclick = fn; };
+  on('#leaveBtn', () => { if(confirm('تطلع من الغرفة؟')) roomAction('leave'); });
+  on('#leaveBtn2', () => { if(confirm('تطلع من الغرفة؟')) roomAction('leave'); });
+  on('#startBtn', async () => { if(await roomAction('start')) SFX.deal(); });
+  on('#openBidBtn', () => { state.showBid = true; state.lastRoomHash=''; render(); });
+  on('#closeBidBtn', () => { state.showBid = false; state.lastRoomHash=''; render(); });
+  on('#rematchBtn', () => roomAction('rematch'));
+  on('#rematchBtn2', () => roomAction('rematch'));
+  on('#lockBtn', async () => {
+    if(await roomAction('lock', {locked: !room.locked}))
+      toast(room.locked ? 'تم فتح الغرفة 🔓' : 'تم قفل الغرفة 🔒', true);
+  });
+  on('#renewBtn', async () => { if(await roomAction('renew')){ SFX.coins(); toast('تم تجديد الغرفة ⏳', true); } });
+  on('#closeRoomBtn', () => { if(confirm('إغلاق الغرفة نهائياً وطرد الجميع؟')) roomAction('closeRoom'); });
+  on('#closeResultBtn', () => {
+    const g = room.game || {};
+    state.showResultFor = phaseOf(g) + ':' + JSON.stringify(g.scores) + ':' + (g.roundHistory||[]).length;
+    state.lastRoomHash=''; render();
+  });
+  on('#shareBtn', async () => {
+    const code = room.code || '';
+    const link = location.origin + location.pathname + '?code=' + encodeURIComponent(code);
+    const text = `تعال نلعب بلوت فزاع 🃏 رمز الغرفة: ${code}\n${link}`;
+    try{
+      if(navigator.share){ await navigator.share({title:'بلوت فزاع', text, url:link}); }
+      else{ await navigator.clipboard.writeText(text); toast('تم نسخ رمز الدعوة 📋', true); }
+    }catch(e){ /* ألغى المستخدم المشاركة */ }
+  });
+  on('#vipBtn', () => {
+    const modal = $('#vipModal');
+    if(!modal) return;
+    vipDraft = (state.player && state.player.vip) ? (vipDraft || draftCustom()) : vipDraft;
+    modal.innerHTML = `<div class="overlay" id="vipOverlay"><div class="panel sheet wide" id="vipPanel">
+      ${vipPanelHTML()}
+      <button class="btn small ghost" id="closeVipBtn" style="display:block;margin:14px auto 0">إغلاق</button>
+    </div></div>`;
+    bindVipPanel(modal);
+    const close = () => { modal.innerHTML=''; state.lastRoomHash=''; render(); };
+    $('#closeVipBtn').onclick = close;
+    $('#vipOverlay').addEventListener('click', e => { if(e.target.id==='vipOverlay') close(); });
+  });
+  document.querySelectorAll('[data-play]').forEach(b => b.onclick = async () => {
+    b.disabled = true;
+    SFX.play();
+    const orig = ((state.room.game||{}).myHand||[]).find(c => String(c.id) === b.dataset.play);
+    const ok = await roomAction('play', {cardId: orig ? orig.id : b.dataset.play});
+    if(!ok){ state.lastRoomHash=''; render(); }
+  });
+  document.querySelectorAll('[data-bid]').forEach(b => b.onclick = () => doBid(b.dataset.bid));
+  document.querySelectorAll('[data-bid-suit]').forEach(b => b.onclick = () => {
+    state.bidSuit = b.dataset.bidSuit; SFX.click(); state.lastRoomHash=''; render();
+  });
+  document.querySelectorAll('[data-kick]').forEach(b => b.onclick = () => {
+    const seat = +b.dataset.kick;
+    if(confirm(`طرد ${seatName(room, seat)} من الغرفة؟`)) roomAction('kick', {seat});
+  });
+}
+
+/* ---------------- المؤقّت والاستطلاع والعرض ---------------- */
+function deadlineMs(g){
+  const d = g && g.deadline;
+  if(d == null) return null;
+  if(typeof d === 'number') return d < 1e12 ? d*1000 : d;
+  const t = Date.parse(d);
+  return isNaN(t) ? null : t;
+}
+setInterval(() => {
+  const box = $('#timerBox'), val = $('#timerVal');
+  if(!box || !val || state.view !== 'room' || !state.room) return;
+  const dl = deadlineMs(state.room.game);
+  if(!dl){ box.classList.add('hidden'); return; }
+  const remain = Math.max(0, Math.ceil((dl - Date.now())/1000));
+  box.classList.remove('hidden');
+  val.textContent = remain + ' ث';
+  box.classList.toggle('urgent', remain <= 5);
+}, 250);
+
+let pollBusy = false, homePollCount = 0;
+setInterval(async () => {
+  if(pollBusy || !state.token) return;
+  if(cfg().maintenance) return;
+  if(state.view === 'room' && state.roomId){
+    pollBusy = true;
+    try{
+      await fetchStateInRoom();
+      const hash = JSON.stringify(state.room) + '|' + (state.player?state.player.coins:'') + '|' + state.showBid;
+      if(hash !== state.lastRoomHash){
+        const prevTurn = state._prevTurn, prevPhase = state._prevPhase;
+        const g = state.room.game || {};
+        if(state.audioReady && g.turn === state.room.mySeat &&
+           (prevTurn !== g.turn || prevPhase !== phaseOf(g)) &&
+           ['bidding','playing'].includes(phaseOf(g))) SFX.turn();
+        state._prevTurn = g.turn; state._prevPhase = phaseOf(g);
+        if(phaseOf(g) === 'bidding' && g.turn === state.room.mySeat && !state._bidAutoShown){
+          state.showBid = true; state._bidAutoShown = true;
+        }
+        if(phaseOf(g) !== 'bidding') state._bidAutoShown = false;
+        if($('#vipOverlay')){ /* نافذة VIP مفتوحة: أجّل إعادة الرسم حتى تُغلق */ }
+        else{
+          state.lastRoomHash = JSON.stringify(state.room) + '|' + (state.player?state.player.coins:'') + '|' + state.showBid;
+          render();
+        }
+      }
+    }catch(e){
+      if(/not found|غير موجود|انتهت|closed/i.test(e.message || '')){
+        state.view='home'; state.room=null; state.roomId=''; LS.del('roomId');
+        toast('انتهت الغرفة أو أُغلقت، رجعناك للمجلس 🏠');
+        render();
+      }
+    }
+    pollBusy = false;
+  }else if(state.view === 'home' && state.player){
+    if(++homePollCount % 4 !== 0) return; // كل ~4 ثوانٍ في الرئيسية
+    pollBusy = true;
+    try{
+      await fetchState();
+      const hash = JSON.stringify(state.privateRooms) + '|' +
+        (state.player ? state.player.coins + ':' + state.player.vip : '');
+      if(hash !== state.lastHomeHash){
+        state.lastHomeHash = hash;
+        const list = $('#privateList');
+        if(list){ list.innerHTML = privateRoomsHTML(); bindHomePrivateOnly(); }
+      }
+    }catch(e){ /* تجاهل أخطاء الاستطلاع العابرة */ }
+    pollBusy = false;
+  }
+}, 1000);
+function bindHomePrivateOnly(){
+  document.querySelectorAll('[data-join-private]').forEach(b => b.onclick = () =>
+    joinPrivateFromList((state.privateRooms||[]).find(r => String(r.id) === b.dataset.joinPrivate)));
+}
+
+function render(){
+  const app = $('#app');
+  if(cfg().maintenance){ app.innerHTML = maintenanceHTML(); bindSoundControls(); return; }
+  if(!state.player){
+    app.innerHTML = nameGateHTML(); bindHome(); return;
+  }
+  if(state.view === 'room' && state.room){
+    app.innerHTML = roomHTML(); bindRoom();
+  }else{
+    state.view = 'home';
+    app.innerHTML = homeHTML(); bindHome();
+  }
+}
+
+/* ---------------- الإقلاع ---------------- */
+(async function init(){
+  $('#app').innerHTML = `<div class="wrap"><div class="panel" style="text-align:center;margin-top:12vh">
+    <div style="font-size:52px">🃏</div><h2>بلوت فزاع</h2>
+    <p style="color:var(--muted)">جارٍ تجهيز المجلس والطاولة…</p></div></div>`;
+  try{
+    await loadConfig();
+    if(cfg().maintenance){ render(); return; }
+    if(state.name || state.token){
+      await ensurePlayer(state.name || 'لاعب');
+      await fetchState().catch(()=>{});
+      // عودة لمقعدك بعد التحديث
+      if(state.roomId && !state.room){
+        try{
+          await fetchStateInRoom();
+          if(state.room){ state.view='room'; state.eventsPrimed=false; }
+        }catch(e){ state.roomId=''; LS.del('roomId'); }
+      }else if(state.room && state.room.id){
+        state.view = 'room'; state.roomId = state.room.id; LS.set('roomId', state.roomId);
+      }
+      if(state.inviteCode && state.view !== 'room'){
+        render();
+        toast('عندك دعوة لغرفة ' + state.inviteCode + ' — اضغط انضمام 🃏', true);
+        return;
+      }
+    }
+    render();
+  }catch(e){
+    $('#app').innerHTML = `<div class="wrap"><div class="panel" style="text-align:center;margin-top:12vh">
+      <div style="font-size:52px">📡</div><h2>تعذّر الاتصال بالخادم</h2>
+      <p style="color:var(--muted);line-height:1.9">${esc(errText(e))}<br>تأكد من اتصالك ثم حدّث الصفحة.</p>
+      <button class="btn gold" onclick="location.reload()">إعادة المحاولة</button></div>
+      ${footerHTML()}</div>`;
+  }
+})();
+</script>
+</body>
+</html>

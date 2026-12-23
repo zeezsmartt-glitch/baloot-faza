@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة إدارة «بلوت فزاع»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c1f16; --bg2:#10291c; --card:#153322; --card2:#1a3f2a;
+    --gold:#d4af37; --gold2:#f0d27a; --text:#f5f1e3; --muted:#b9c9bc;
+    --danger:#e05555; --ok:#3fbf72; --border:rgba(212,175,55,.35);
+    --input:#0a1a11;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Almarai',sans-serif;background:radial-gradient(1200px 600px at 50% -10%,#1d4a30,var(--bg));color:var(--text);min-height:100vh}
+  a{color:var(--gold2)}
+  button{font-family:inherit;cursor:pointer;border:1px solid var(--border);background:var(--card2);color:var(--text);border-radius:10px;padding:8px 14px;font-size:14px;font-weight:700;transition:.15s}
+  button:hover{border-color:var(--gold);transform:translateY(-1px)}
+  button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+  button.primary{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#241a02;border-color:var(--gold)}
+  button.danger{background:#4a1717;border-color:#8a2b2b;color:#ffb3b3}
+  button.small{padding:5px 10px;font-size:13px;border-radius:8px}
+  input,select,textarea{font-family:inherit;background:var(--input);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:9px 11px;font-size:14px;width:100%}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+  textarea{min-height:64px;resize:vertical;line-height:1.6}
+  input[type=color]{height:42px;padding:4px;cursor:pointer}
+  input[type=checkbox]{width:auto;accent-color:var(--gold);transform:scale(1.35);cursor:pointer}
+  .wrap{max-width:1180px;margin:0 auto;padding:18px 14px 60px}
+  header.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 0 6px}
+  header.top h1{margin:0;font-size:26px;font-weight:800;color:var(--gold2)}
+  header.top .sub{color:var(--muted);font-size:13px;margin-top:2px}
+  .card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--border);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  .card h2{margin:0 0 12px;font-size:19px;color:var(--gold2)}
+  .card h3{margin:16px 0 8px;font-size:16px;color:var(--gold2)}
+  .hint{color:var(--muted);font-size:13px;line-height:1.8}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;position:sticky;top:0;background:rgba(12,31,22,.92);padding:10px 0;z-index:20;backdrop-filter:blur(6px)}
+  .tabs button{border-radius:999px;padding:9px 16px}
+  .tabs button.active{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#241a02;border-color:var(--gold)}
+  .tabpane{display:none}
+  .tabpane.active{display:block}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field label{font-size:13px;font-weight:700;color:var(--muted)}
+  .field label .key{font-weight:400;font-size:11px;opacity:.75;direction:ltr;display:inline-block}
+  .field.switch{flex-direction:row;align-items:center;justify-content:space-between;background:rgba(0,0,0,.18);border:1px solid rgba(212,175,55,.18);border-radius:12px;padding:11px 13px}
+  fieldset{border:1px solid rgba(212,175,55,.25);border-radius:14px;padding:14px;margin:0 0 14px}
+  legend{padding:0 8px;font-weight:800;color:var(--gold2)}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+  .stat{background:rgba(0,0,0,.22);border:1px solid var(--border);border-radius:14px;padding:16px;text-align:center}
+  .stat .num{font-size:30px;font-weight:800;color:var(--gold2)}
+  .stat .lbl{color:var(--muted);font-size:13px;margin-top:4px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:9px 8px;border-bottom:1px solid rgba(212,175,55,.16);text-align:right;vertical-align:top}
+  th{color:var(--gold2);font-size:13px}
+  .tablewrap{overflow-x:auto}
+  .badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:800;background:#3a2f08;color:var(--gold2);border:1px solid var(--gold)}
+  .badge.ban{background:#4a1717;color:#ffb3b3;border-color:#8a2b2b}
+  .badge.mut{background:transparent;color:var(--muted);border-color:rgba(255,255,255,.25);font-weight:400}
+  .rowbtns{display:flex;flex-wrap:wrap;gap:6px}
+  .searchrow{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+  .searchrow .field{flex:1;min-width:220px}
+  pre.json{background:rgba(0,0,0,.35);border:1px solid rgba(212,175,55,.2);border-radius:10px;padding:10px;overflow:auto;font-size:12px;direction:ltr;text-align:left;max-height:260px}
+  details summary{cursor:pointer;color:var(--gold2);font-size:13px;font-weight:700}
+  #toast{position:fixed;bottom:22px;inset-inline:0;margin:auto;width:fit-content;max-width:92vw;background:#123524;border:1px solid var(--ok);color:#dff5e6;padding:12px 20px;border-radius:12px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.25s;z-index:99;text-align:center}
+  #toast.show{opacity:1}
+  #toast.err{background:#4a1717;border-color:var(--danger);color:#ffe1e1}
+  .loginbox{max-width:430px;margin:9vh auto 0}
+  .alert{border-radius:12px;padding:13px 15px;line-height:1.9;font-size:14px;margin:12px 0}
+  .alert.err{background:#4a1717;border:1px solid #8a2b2b;color:#ffe1e1}
+  .alert.warn{background:#3a2f08;border:1px solid var(--gold);color:#f7ead0}
+  .hidden{display:none!important}
+  .codebox{font-size:22px;font-weight:800;letter-spacing:2px;background:rgba(0,0,0,.35);border:1px dashed var(--gold);border-radius:12px;padding:12px;text-align:center;direction:ltr}
+  img.preview{max-width:180px;max-height:180px;border-radius:12px;border:1px solid var(--border);display:block;margin-top:8px}
+  .muted{color:var(--muted);font-size:13px}
+  @media(max-width:640px){header.top h1{font-size:21px}.tabs button{padding:8px 12px;font-size:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== شاشة الدخول ===== -->
+  <section id="loginView" class="loginbox hidden">
+    <div class="card">
+      <h2 style="text-align:center;font-size:24px">🃏 لوحة إدارة «بلوت فزاع»</h2>
+      <p class="hint" style="text-align:center">أدخل كلمة مرور المدير (قيمة <span dir="ltr">ADMIN_PASSWORD</span> في إعدادات الاستضافة).</p>
+      <div id="loginAlert"></div>
+      <form id="loginForm">
+        <div class="field">
+          <label for="password">كلمة المرور</label>
+          <input type="password" id="password" autocomplete="current-password" required placeholder="••••••••">
+        </div>
+        <div class="actions">
+          <button type="submit" class="primary" id="loginBtn" style="flex:1;padding:12px">دخول</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== اللوحة ===== -->
+  <section id="appView" class="hidden">
+    <header class="top">
+      <div>
+        <h1>🃏 لوحة إدارة «بلوت فزاع»</h1>
+        <div class="sub">كل حفظ يُطبَّق فوراً على الخادم. آخر تحديث: <span id="updatedAt">—</span></div>
+      </div>
+      <div class="rowbtns">
+        <button id="refreshBtn">🔄 إعادة تحميل البيانات</button>
+        <button id="logoutBtn" class="danger">تسجيل الخروج</button>
+      </div>
+    </header>
+
+    <nav class="tabs" id="tabs">
+      <button data-tab="overview" class="active">نظرة عامة / إحصائيات</button>
+      <button data-tab="texts">النصوص</button>
+      <button data-tab="theme">المظهر</button>
+      <button data-tab="game">إعدادات اللعبة</button>
+      <button data-tab="economy">اقتصاد الكوينز</button>
+      <button data-tab="players">اللاعبون</button>
+      <button data-tab="rooms">الغرف</button>
+      <button data-tab="data">البيانات</button>
+    </nav>
+
+    <!-- نظرة عامة -->
+    <div class="tabpane active" id="pane-overview">
+      <div class="card">
+        <h2>الإحصائيات</h2>
+        <div class="stats" id="statsGrid"></div>
+      </div>
+      <div class="card">
+        <h2>آخر حركات الكوينز</h2>
+        <div class="tablewrap"><table>
+          <thead><tr><th>اللاعب</th><th>المبلغ</th><th>السبب</th><th>الوقت</th></tr></thead>
+          <tbody id="overviewTx"></tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <!-- النصوص -->
+    <div class="tabpane" id="pane-texts">
+      <div class="card">
+        <h2>نصوص الموقع واللعبة</h2>
+        <p class="hint">كل مفتاح نصي يرجعه الخادم يظهر هنا تلقائياً. عدّل ثم اضغط «حفظ النصوص» ليُطبَّق فوراً على اللاعبين.</p>
+        <div id="textsForm"></div>
+        <div class="actions">
+          <button class="primary" data-save="texts">💾 حفظ النصوص</button>
+          <button id="textsDefaultsBtn" class="hidden">↩️ استعادة النصوص الافتراضية</button>
+          <button data-reload>🔄 إعادة تحميل من الخادم</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- المظهر -->
+    <div class="tabpane" id="pane-theme">
+      <div class="card">
+        <h2>المظهر والألوان والخط</h2>
+        <p class="hint">الألوان والخط وحجم الخط وصورة وسط الطاولة الافتراضية وإظهار/إخفاء أقسام الصفحة. أي مفاتيح إضافية من الخادم تظهر تلقائياً في الأسفل.</p>
+        <div id="themeForm"></div>
+        <div class="actions">
+          <button class="primary" data-save="theme">💾 حفظ المظهر</button>
+          <button data-reload>🔄 إعادة تحميل من الخادم</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- إعدادات اللعبة -->
+    <div class="tabpane" id="pane-game">
+      <div class="card">
+        <h2>إعدادات اللعبة</h2>
+        <p class="hint">هدف القهوة، مؤقّت الدور ومدته، قوة الروبوتات، المشاريع وأنواعها، نقاط الكبوت، وضع الصيانة ورسالته، وتفعيل VIP / الكوينز / الأصوات والعبارات.</p>
+        <div id="gameForm"></div>
+        <div class="actions">
+          <button class="primary" data-save="settings">💾 حفظ إعدادات اللعبة</button>
+          <button data-reload>🔄 إعادة تحميل من الخادم</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- اقتصاد الكوينز -->
+    <div class="tabpane" id="pane-economy">
+      <div class="card">
+        <h2>اقتصاد الكوينز</h2>
+        <p class="hint">رصيد البداية، مكافآت القهوة والشوط والكبوت، معامل اللعب ضد الروبوتات، وسعر حجز الغرفة الخاصة ومدتها.</p>
+        <div id="economyForm"></div>
+        <div class="actions">
+          <button class="primary" data-save="settings">💾 حفظ اقتصاد الكوينز</button>
+          <button data-reload>🔄 إعادة تحميل من الخادم</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- اللاعبون -->
+    <div class="tabpane" id="pane-players">
+      <div class="card">
+        <h2>منح VIP وإنشاء رموز التفعيل</h2>
+        <div class="searchrow">
+          <div class="field">
+            <label for="grantVipName">منح VIP باسم اللاعب (حتى لو لم يسجّل دخوله بعد)</label>
+            <input id="grantVipName" placeholder="اسم اللاعب بالضبط">
+          </div>
+          <button class="primary" id="grantVipNameBtn">👑 منح VIP بالاسم</button>
+          <button id="createVipCodeBtn">🎟️ إنشاء رمز تفعيل VIP</button>
+        </div>
+        <div id="newVipCode" class="hidden" style="margin-top:14px">
+          <div class="codebox" id="newVipCodeValue"></div>
+          <div class="actions" style="justify-content:center">
+            <button id="copyVipCodeBtn">📋 نسخ الرمز</button>
+            <span class="hint">أعطِ هذا الرمز للاعب ليفعّل به VIP من داخل اللعبة.</span>
+          </div>
+        </div>
+        <h3>رموز VIP المُنشأة</h3>
+        <div class="tablewrap"><table>
+          <thead><tr><th>الرمز</th><th>الحالة</th><th>استخدمه</th><th>أُنشئ في</th><th></th></tr></thead>
+          <tbody id="vipCodesBody"></tbody>
+        </table></div>
+      </div>
+
+      <div class="card">
+        <h2>اللاعبون</h2>
+        <div class="searchrow">
+          <div class="field">
+            <label for="playerSearch">بحث بالاسم أو المعرّف</label>
+            <input id="playerSearch" placeholder="اكتب للتصفية الفورية…">
+          </div>
+          <span class="muted" id="playersCount"></span>
+        </div>
+        <div class="tablewrap" style="margin-top:12px"><table>
+          <thead><tr><th>اللاعب</th><th>الكوينز</th><th>الحالة</th><th>إحصائياته</th><th>آخر ظهور</th><th>إجراءات</th></tr></thead>
+          <tbody id="playersBody"></tbody>
+        </table></div>
+      </div>
+
+      <div class="card">
+        <h2>سجل حركات الكوينز</h2>
+        <div class="tablewrap"><table>
+          <thead><tr><th>اللاعب</th><th>المبلغ</th><th>السبب</th><th>الوقت</th></tr></thead>
+          <tbody id="txBody"></tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <!-- الغرف -->
+    <div class="tabpane" id="pane-rooms">
+      <div class="card">
+        <h2>الغرف الجارية</h2>
+        <div id="roomsList"></div>
+      </div>
+      <div class="card">
+        <h2>الغرف الخاصة المحجوزة</h2>
+        <div id="privateRoomsList"></div>
+      </div>
+    </div>
+
+    <!-- البيانات -->
+    <div class="tabpane" id="pane-data">
+      <div class="card">
+        <h2>النسخ الاحتياطي والاستعادة</h2>
+        <p class="hint">خذ نسخة احتياطية قبل أي تحديث أو نشر جديد — خصوصاً على الخطة المجانية التي تنمسح بياناتها مع إعادة التشغيل. الاستعادة تستبدل البيانات الحالية بمحتوى الملف.</p>
+        <div class="actions">
+          <button class="primary" id="backupBtn">⬇️ تنزيل نسخة احتياطية (JSON)</button>
+          <label style="display:inline-block">
+            <button type="button" id="restoreBtn">⬆️ استعادة من ملف JSON</button>
+            <input type="file" id="restoreFile" accept=".json,application/json" class="hidden">
+          </label>
+        </div>
+      </div>
+      <div class="card">
+        <h2>مسح السجل</h2>
+        <p class="hint">يمسح سجل حركات الكوينز والسجلات التاريخية دون حذف اللاعبين أو إعداداتك.</p>
+        <div class="actions"><button class="danger" id="clearHistoryBtn">🧹 مسح السجل</button></div>
+      </div>
+      <div class="card" style="border-color:#8a2b2b">
+        <h2 style="color:#ffb3b3">⚠️ تصفير شامل</h2>
+        <p class="hint">يحذف كل شيء: اللاعبين والكوينز والغرف والسجلات، ويعيد الإعدادات والنصوص والمظهر للافتراضي. لا يمكن التراجع — خذ نسخة احتياطية أولاً. للتأكيد اكتب <b dir="ltr">RESET</b> في الحقل.</p>
+        <div class="searchrow">
+          <div class="field">
+            <label for="resetConfirm">اكتب RESET للتأكيد</label>
+            <input id="resetConfirm" dir="ltr" placeholder="RESET" autocomplete="off">
+          </div>
+          <button class="danger" id="resetAllBtn">🗑️ تصفير كل شيء</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="toast" role="status"></div>
+
+<script>
+'use strict';
+/* ================= أدوات عامة ================= */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone = o => JSON.parse(JSON.stringify(o == null ? {} : o));
+const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+
+let session = sessionStorage.getItem('balootFazaAdminSession') || '';
+let state = null;
+/* النماذج المعروضة فعلياً (بعد دمج الحقول المعروفة الافتراضية) — تُستخدم عند الحفظ حتى لا يضيع أي مفتاح */
+let models = { texts: {}, theme: {}, settings: {} };
+
+let toastTimer = null;
+function toast(msg, isErr) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.className = 'show' + (isErr ? ' err' : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.className = ''; }, isErr ? 6000 : 3500);
+}
+function fmtDate(v) {
+  if (!v) return '—';
+  const d = new Date(v);
+  return isNaN(d) ? String(v) : d.toLocaleString('ar-SA-u-nu-latn', { dateStyle: 'medium', timeStyle: 'short' });
+}
+function fmtNum(v) {
+  const n = Number(v);
+  return isNaN(n) ? esc(v) : n.toLocaleString('en-US');
+}
+
+/* ================= الاتصال بالخادم ================= */
+async function api(path, opts) {
+  const res = await fetch(path, Object.assign({ headers: { 'Content-Type': 'application/json' } }, opts || {}));
+  let data = null;
+  try { data = await res.json(); } catch (e) { /* رد غير JSON */ }
+  return { status: res.status, ok: res.ok, data: data || {} };
+}
+async function action(name, payload) {
+  const r = await api('/api/admin/action', {
+    method: 'POST',
+    body: JSON.stringify({ session: session, action: name, payload: payload || {} })
+  });
+  if (r.status === 401 || r.status === 403) { logout('انتهت جلسة الدخول، سجّل الدخول من جديد.'); throw new Error('session'); }
+  if (!r.ok || r.data.error) throw new Error(r.data.error || ('فشل الطلب (' + r.status + ')'));
+  return r.data;
+}
+async function runAction(name, payload, successMsg, reload) {
+  try {
+    const data = await action(name, payload);
+    if (successMsg) toast(successMsg);
+    if (reload !== false) await loadState(true);
+    return data;
+  } catch (e) {
+    if (e.message !== 'session') toast('⚠️ ' + e.message, true);
+    return null;
+  }
+}
+
+/* ================= تسميات عربية للمفاتيح المعروفة ================= */
+const LABELS = {
+  // نصوص شائعة
+  siteName:'اسم الموقع', gameName:'اسم اللعبة', title:'العنوان', subtitle:'العنوان الفرعي',
+  welcome:'رسالة الترحيب', welcomeMessage:'رسالة الترحيب', footer:'نص التذييل', rights:'الحقوق',
+  announcement:'إعلان عام', banner:'شريط إعلاني', description:'الوصف', about:'عن اللعبة',
+  rules:'شرح القوانين', help:'المساعدة', maintenanceMessage:'رسالة الصيانة',
+  // مظهر
+  primaryColor:'اللون الأساسي', secondaryColor:'اللون الثانوي', accentColor:'لون التمييز',
+  backgroundColor:'لون الخلفية', bgColor:'لون الخلفية', tableColor:'لون الطاولة',
+  cardColor:'لون البطاقات', textColor:'لون النص', goldColor:'اللون الذهبي',
+  fontFamily:'الخط', font:'الخط', fontSize:'حجم الخط (px)', centerImage:'صورة وسط الطاولة الافتراضية (رابط أو ارفع صورة)',
+  tableCenterImage:'صورة وسط الطاولة الافتراضية', logo:'الشعار (رابط)', logoUrl:'رابط الشعار',
+  showHeader:'إظهار الترويسة', showFooter:'إظهار التذييل', showLeaderboard:'إظهار لوحة الصدارة',
+  showCoins:'إظهار الكوينز', showVip:'إظهار قسم VIP', showChat:'إظهار المحادثة',
+  showPhrases:'إظهار العبارات', showStats:'إظهار الإحصائيات', showRules:'إظهار القوانين',
+  showOnline:'إظهار عدد المتصلين', showPrivateRooms:'إظهار الغرف الخاصة',
+  // إعدادات لعبة
+  targetScore:'هدف القهوة (نقاط الفوز)', coffeeTarget:'هدف القهوة (نقاط الفوز)', winScore:'نقاط الفوز بالقهوة',
+  turnTimerEnabled:'تفعيل مؤقّت الدور', timerEnabled:'تفعيل مؤقّت الدور',
+  turnTimerSeconds:'مدة مؤقّت الدور (ثوانٍ)', turnSeconds:'مدة الدور (ثوانٍ)', timerSeconds:'مدة المؤقّت (ثوانٍ)',
+  botStrength:'قوة الروبوتات', botLevel:'مستوى الروبوتات', botDifficulty:'صعوبة الروبوتات',
+  projectsEnabled:'تفعيل المشاريع', projectSira:'مشروع سرى', sira:'سرى',
+  projectFifty:'مشروع خمسين', fifty:'خمسين', projectHundred:'مشروع مية', hundred:'مية',
+  projectFourHundred:'مشروع أربعمية', fourHundred:'أربعمية', projectBaloot:'مشروع بلوت', baloot:'بلوت',
+  kabootPoints:'نقاط الكبوت', maintenanceMode:'وضع الصيانة', maintenance:'وضع الصيانة',
+  vipEnabled:'تفعيل VIP', coinsEnabled:'تفعيل الكوينز', soundsEnabled:'تفعيل الأصوات',
+  phrasesEnabled:'تفعيل العبارات الصوتية/النصية', chatEnabled:'تفعيل المحادثة',
+  allowPrivateRooms:'السماح بالغرف الخاصة', maxPlayers:'أقصى عدد لاعبين',
+  primary:'اللون الأساسي', primaryDark:'اللون الأساسي الداكن', accent:'لون التمييز',
+  background:'لون الخلفية', surface:'لون الأسطح والبطاقات', text:'لون النص',
+  borderRadius:'استدارة الحواف (px)', sections:'إظهار/إخفاء أقسام الصفحة',
+  hero:'القسم الرئيسي', features:'قسم المزايا', howTo:'قسم طريقة اللعب',
+  leaderboard:'لوحة الصدارة', history:'السجل', privateRooms:'الغرف الخاصة',
+  sounds:'الأصوات والعبارات',
+  phrases:'العبارات الصوتية', enabled:'مفعّل',
+  siteTitle:'عنوان الموقع', siteSubtitle:'العنوان الفرعي للموقع',
+  maxPrivateRoomsPerPlayer:'أقصى غرف خاصة لكل لاعب',
+  // اقتصاد
+  startingCoins:'رصيد الكوينز عند البداية', startCoins:'رصيد البداية', initialCoins:'رصيد البداية',
+  qahwaReward:'مكافأة الفوز بالقهوة', kapootReward:'مكافأة الكبوت الإضافية',
+  botRewardFactor:'معامل المكافأة ضد الروبوتات', privateRoomCost:'سعر حجز الغرفة الخاصة (كوينز)',
+  coffeeReward:'مكافأة الفوز بالقهوة', matchReward:'مكافأة القهوة', winReward:'مكافأة الفوز',
+  roundReward:'مكافأة الشوط', kabootReward:'مكافأة الكبوت الإضافية',
+  botMultiplier:'معامل المكافأة ضد الروبوتات', botRewardMultiplier:'معامل مكافأة الروبوتات',
+  privateRoomPrice:'سعر حجز الغرفة الخاصة (كوينز)', privatePrice:'سعر الغرفة الخاصة',
+  privateRoomDuration:'مدة حجز الغرفة الخاصة', privateRoomHours:'مدة الحجز (ساعات)',
+  privateRoomMinutes:'مدة الحجز (دقائق)', dailyBonus:'المكافأة اليومية',
+  lossPenalty:'خصم الخسارة', entryFee:'رسوم دخول الشوط/القهوة'
+};
+function labelFor(key) {
+  if (LABELS[key]) return LABELS[key];
+  return String(key).replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/[_-]+/g, ' ');
+}
+
+/* حقول معروفة تُعرض دائماً (بقيم افتراضية) إن لم يرسلها الخادم، حتى يقدر المدير يضبطها من أول يوم.
+   إن وُجد مفتاح مشابه في بيانات الخادم لا نكرّره. */
+const KNOWN_THEME = [
+  ['primary', '#0b6e4f'], ['primaryDark', '#06402d'], ['accent', '#d4af37'],
+  ['background', '#071f16'], ['surface', '#0e2e21'], ['text', '#ffffff'],
+  ['font', 'Almarai'], ['fontSize', 16], ['borderRadius', 16],
+  ['centerImage', ''],
+  ['sections', { hero: true, features: true, howTo: true, privateRooms: true, leaderboard: true, history: true }]
+];
+const KNOWN_SETTINGS = [ // [المفتاح, القيمة الافتراضية, التبويب]
+  ['targetScore', 152, 'game'], ['turnTimerEnabled', true, 'game'], ['turnTimerSeconds', 30, 'game'],
+  ['botLevel', 'normal', 'game'], ['projectsEnabled', true, 'game'],
+  ['projectSira', true, 'game'], ['projectFifty', true, 'game'], ['projectHundred', true, 'game'],
+  ['projectFourHundred', true, 'game'], ['projectBaloot', true, 'game'],
+  ['kabootPoints', 25, 'game'], ['maintenance', false, 'game'], ['maintenanceMessage', '', 'game'],
+  ['vipEnabled', true, 'game'], ['coinsEnabled', true, 'game'],
+  ['soundsEnabled', true, 'game'], ['phrasesEnabled', true, 'game'],
+  ['maxPrivateRoomsPerPlayer', 3, 'game'],
+  ['startingCoins', 500, 'economy'], ['qahwaReward', 100, 'economy'],
+  ['roundReward', 10, 'economy'], ['kapootReward', 50, 'economy'],
+  ['botRewardFactor', 0.5, 'economy'], ['privateRoomCost', 300, 'economy'],
+  ['privateRoomHours', 24, 'economy']
+];
+const ECONOMY_RE = /coin|reward|price|cost|bonus|penalt|fee|multiplier|econom|private.*(price|duration|hour|minute)|starting|initial/i;
+const FONTS = ['Almarai', 'Rubik', 'Cairo', 'Tajawal', 'IBM Plex Sans Arabic'];
+
+function allKeysDeep(obj, acc) {
+  acc = acc || new Set();
+  if (isObj(obj)) Object.keys(obj).forEach(k => { acc.add(k); allKeysDeep(obj[k], acc); });
+  return acc;
+}
+function buildModel(serverObj, known) {
+  const model = isObj(serverObj) ? clone(serverObj) : {};
+  const existing = allKeysDeep(model);
+  (known || []).forEach(pair => {
+    if (!existing.has(pair[0])) model[pair[0]] = pair[1];
+  });
+  return model;
+}
+
+/* ================= توليد الحقول ================= */
+function fieldHTML(root, path, key, value) {
+  const pathAttr = esc(JSON.stringify(path));
+  const label = '<label>' + esc(labelFor(key)) + ' <span class="key">' + esc(key) + '</span></label>';
+  const attrs = 'data-root="' + root + '" data-path="' + pathAttr + '"';
+
+  if (isObj(value)) {
+    const inner = Object.keys(value).map(k => fieldHTML(root, path.concat(k), k, value[k])).join('');
+    return '<fieldset style="grid-column:1/-1"><legend>' + esc(labelFor(key)) + '</legend><div class="grid">' + inner + '</div></fieldset>';
+  }
+  if (Array.isArray(value)) {
+    return '<div class="field" style="grid-column:1/-1">' + label +
+      '<textarea ' + attrs + ' data-type="json" dir="ltr">' + esc(JSON.stringify(value, null, 1)) + '</textarea>' +
+      '<span class="hint">قائمة بصيغة JSON — عدّل بحذر.</span></div>';
+  }
+  if (typeof value === 'boolean') {
+    return '<div class="field switch">' + label +
+      '<input type="checkbox" ' + attrs + ' data-type="boolean"' + (value ? ' checked' : '') + '></div>';
+  }
+  if (/font/i.test(key) && !/size/i.test(key) && typeof value === 'string') {
+    const opts = FONTS.slice();
+    if (value && opts.indexOf(value) < 0) opts.unshift(value);
+    return '<div class="field">' + label + '<select ' + attrs + ' data-type="string">' +
+      opts.map(f => '<option value="' + esc(f) + '"' + (f === value ? ' selected' : '') + '>' + esc(f) + '</option>').join('') +
+      '</select></div>';
+  }
+  if (/(botStrength|botLevel|botDifficulty|difficulty)/i.test(key) && typeof value === 'string') {
+    const levels = [['easy', 'سهلة'], ['normal', 'متوسطة'], ['medium', 'متوسطة'], ['hard', 'قوية'], ['expert', 'خبير']];
+    if (value && !levels.some(l => l[0] === value)) levels.unshift([value, value]);
+    return '<div class="field">' + label + '<select ' + attrs + ' data-type="string">' +
+      levels.map(l => '<option value="' + esc(l[0]) + '"' + (l[0] === value ? ' selected' : '') + '>' + esc(l[1]) + '</option>').join('') +
+      '</select></div>';
+  }
+  if (typeof value === 'string' && /^#[0-9a-fA-F]{6}$/.test(value)) {
+    return '<div class="field">' + label +
+      '<input type="color" ' + attrs + ' data-type="string" value="' + esc(value) + '"></div>';
+  }
+  if (typeof value === 'number') {
+    return '<div class="field">' + label +
+      '<input type="number" step="any" ' + attrs + ' data-type="number" value="' + esc(value) + '"></div>';
+  }
+  const str = value == null ? '' : String(value);
+  const isImage = /(image|logo|icon|photo|picture)/i.test(key);
+  const long = str.length > 80 || /(message|description|rules|about|announcement|footer|welcome)/i.test(key);
+  let html = '<div class="field"' + (long || isImage ? ' style="grid-column:1/-1"' : '') + '>' + label;
+  if (long && !isImage) {
+    html += '<textarea ' + attrs + ' data-type="string">' + esc(str) + '</textarea>';
+  } else {
+    html += '<input type="text" ' + attrs + ' data-type="string" value="' + esc(str) + '"' +
+      (isImage ? ' placeholder="رابط صورة https://… أو ارفع صورة من جهازك"' : '') + '>';
+  }
+  if (isImage) {
+    html += '<div class="rowbtns"><label class="muted">رفع صورة من الجهاز: ' +
+      '<input type="file" accept="image/*" data-image-upload style="width:auto"></label></div>' +
+      (str ? '<img class="preview" src="' + esc(str) + '" alt="معاينة">' : '');
+  }
+  return html + '</div>';
+}
+function formHTML(root, obj, filterFn) {
+  const keys = Object.keys(obj).filter(k => !filterFn || filterFn(k, obj[k]));
+  if (!keys.length) return '<p class="hint">لا توجد حقول هنا حالياً من الخادم.</p>';
+  return '<div class="grid">' + keys.map(k => fieldHTML(root, [k], k, obj[k])).join('') + '</div>';
+}
+function setPath(obj, path, value) {
+  let cur = obj;
+  for (let i = 0; i < path.length - 1; i++) {
+    if (!isObj(cur[path[i]])) cur[path[i]] = {};
+    cur = cur[path[i]];
+  }
+  cur[path[path.length - 1]] = value;
+}
+function collect(root) {
+  const out = clone(models[root]);
+  $$('[data-root="' + root + '"]').forEach(el => {
+    const path = JSON.parse(el.getAttribute('data-path'));
+    const type = el.getAttribute('data-type');
+    let val;
+    if (type === 'boolean') val = el.checked;
+    else if (type === 'number') val = el.value === '' ? 0 : Number(el.value);
+    else if (type === 'json') {
+      try { val = JSON.parse(el.value); }
+      catch (e) { throw new Error('صيغة JSON غير صحيحة في حقل «' + labelFor(path[path.length - 1]) + '»'); }
+    } else val = el.value;
+    setPath(out, path, val);
+  });
+  return out;
+}
+
+/* ================= العرض ================= */
+function renderStats() {
+  const s = (state && state.stats) || {};
+  const cards = [
+    ['اللاعبون', s.players != null ? s.players : (state.players || []).length],
+    ['القهوات / المباريات', s.matches != null ? s.matches : (s.totalGames != null ? s.totalGames : '—')],
+    ['الغرف الجارية', s.rooms != null ? s.rooms : (state.rooms || []).length],
+    ['الغرف الخاصة', s.privateRooms != null ? s.privateRooms : (state.privateRooms || []).length],
+    ['الكوينز المتداولة', s.coinsInCirculation != null ? s.coinsInCirculation : '—'],
+    ['أعضاء VIP', (state.players || []).filter(p => p.vip).length]
+  ];
+  $('#statsGrid').innerHTML = cards.map(c =>
+    '<div class="stat"><div class="num">' + fmtNum(c[1]) + '</div><div class="lbl">' + esc(c[0]) + '</div></div>').join('');
+  const tx = (state.coinTransactions || []).slice(-8).reverse();
+  $('#overviewTx').innerHTML = tx.length ? tx.map(txRow).join('') :
+    '<tr><td colspan="4" class="muted">لا حركات بعد.</td></tr>';
+}
+function txRow(t) {
+  const amt = Number(t.amount) || 0;
+  return '<tr><td>' + esc(t.playerName || t.playerId || '—') + '</td>' +
+    '<td style="color:' + (amt >= 0 ? 'var(--ok)' : 'var(--danger)') + ';font-weight:800" dir="ltr">' +
+    (amt >= 0 ? '+' : '') + fmtNum(amt) + '</td>' +
+    '<td>' + esc(t.reason || '—') + '</td><td class="muted">' + esc(fmtDate(t.at)) + '</td></tr>';
+}
+function renderForms() {
+  models.texts = buildModel(state.texts, []);
+  models.theme = buildModel(state.theme, KNOWN_THEME);
+  models.settings = buildModel(state.settings, KNOWN_SETTINGS.map(k => [k[0], k[1]]));
+
+  $('#textsForm').innerHTML = Object.keys(models.texts).length
+    ? formHTML('texts', models.texts)
+    : '<div class="alert warn">الخادم لم يرسل أي نصوص قابلة للتحرير بعد. اضغط «إعادة تحميل» بعد تشغيل الخادم، وستظهر كل المفاتيح هنا تلقائياً.</div>';
+  const defaults = state.defaultTexts || state.textDefaults || (state.defaults && state.defaults.texts);
+  $('#textsDefaultsBtn').classList.toggle('hidden', !defaults);
+
+  $('#themeForm').innerHTML = formHTML('theme', models.theme);
+  $('#gameForm').innerHTML = formHTML('settings', models.settings, k => !ECONOMY_RE.test(k));
+  $('#economyForm').innerHTML = formHTML('settings', models.settings, k => ECONOMY_RE.test(k));
+}
+function playerStatsText(p) {
+  if (!isObj(p.stats) || !Object.keys(p.stats).length) return '—';
+  const names = { matches:'قهوات', games:'مباريات', wins:'فوز', losses:'خسارة', kaboots:'كبوت', rounds:'أشواط', points:'نقاط' };
+  return Object.keys(p.stats).map(k => (names[k] || labelFor(k)) + ': ' + fmtNum(p.stats[k])).join('، ');
+}
+function renderPlayers() {
+  const q = ($('#playerSearch').value || '').trim().toLowerCase();
+  const all = state.players || [];
+  const list = all.filter(p => !q ||
+    String(p.name || '').toLowerCase().indexOf(q) >= 0 ||
+    String(p.id || '').toLowerCase().indexOf(q) >= 0);
+  $('#playersCount').textContent = 'عرض ' + list.length + ' من ' + all.length + ' لاعب';
+  $('#playersBody').innerHTML = list.length ? list.map(p => {
+    const id = esc(p.id);
+    const custom = isObj(p.custom) && Object.keys(p.custom).length
+      ? '<div class="muted">تخصيص VIP: ' + esc(Object.keys(p.custom).join('، ')) + '</div>' : '';
+    return '<tr>' +
+      '<td><b>' + esc(p.name || 'بدون اسم') + '</b>' + (p.vip ? ' <span class="badge">👑 VIP</span>' : '') +
+        '<div class="muted" dir="ltr" style="text-align:right">' + id + '</div>' + custom +
+        '<div class="muted">انضم: ' + esc(fmtDate(p.createdAt)) + '</div></td>' +
+      '<td style="font-weight:800;color:var(--gold2)">' + fmtNum(p.coins != null ? p.coins : 0) + ' 🪙</td>' +
+      '<td>' + (p.banned ? '<span class="badge ban">محظور</span>' : '<span class="badge mut">نشط</span>') + '</td>' +
+      '<td class="muted">' + esc(playerStatsText(p)) + '</td>' +
+      '<td class="muted">' + esc(fmtDate(p.lastSeen)) + '</td>' +
+      '<td><div class="rowbtns">' +
+        (p.vip
+          ? '<button class="small" data-pact="revokeVip" data-id="' + id + '">سحب VIP</button>'
+          : '<button class="small" data-pact="grantVip" data-id="' + id + '">👑 منح VIP</button>') +
+        '<button class="small" data-pact="adjustCoins" data-id="' + id + '" data-name="' + esc(p.name || '') + '">🪙 منح/خصم كوينز</button>' +
+        (p.banned
+          ? '<button class="small" data-pact="unban" data-id="' + id + '">رفع الحظر</button>'
+          : '<button class="small danger" data-pact="ban" data-id="' + id + '">حظر</button>') +
+        '<button class="small danger" data-pact="resetPlayer" data-id="' + id + '">تصفير اللاعب</button>' +
+      '</div></td></tr>';
+  }).join('') : '<tr><td colspan="6" class="muted">لا لاعبين مطابقين.</td></tr>';
+
+  const tx = (state.coinTransactions || []).slice(-200).reverse();
+  $('#txBody').innerHTML = tx.length ? tx.map(txRow).join('') :
+    '<tr><td colspan="4" class="muted">لا حركات كوينز بعد.</td></tr>';
+
+  const codes = state.vipCodes || [];
+  $('#vipCodesBody').innerHTML = codes.length ? codes.map(c =>
+    '<tr><td dir="ltr" style="text-align:right;font-weight:800">' + esc(c.code) + '</td>' +
+    '<td>' + (c.usedBy ? '<span class="badge mut">مستخدَم</span>' : '<span class="badge">متاح</span>') + '</td>' +
+    '<td>' + esc(c.usedBy || '—') + '</td><td class="muted">' + esc(fmtDate(c.createdAt)) + '</td>' +
+    '<td><button class="small" data-copy="' + esc(c.code) + '">📋 نسخ</button></td></tr>').join('')
+    : '<tr><td colspan="5" class="muted">لم تُنشئ رموزاً بعد.</td></tr>';
+}
+function roomCard(r, isPrivate) {
+  const id = r.id != null ? r.id : (r.roomId != null ? r.roomId : r.code);
+  const players = Array.isArray(r.players)
+    ? r.players.map(p => isObj(p) ? (p.name || p.id || 'لاعب') : p).join('، ') : '';
+  const meta = Object.keys(r).filter(k => ['id','roomId','code','name','players'].indexOf(k) < 0 &&
+      (typeof r[k] === 'string' || typeof r[k] === 'number' || typeof r[k] === 'boolean'))
+    .map(k => esc(labelFor(k)) + ': ' + esc(/at$|date|time|expir/i.test(k) ? fmtDate(r[k]) : r[k])).join(' • ');
+  return '<div class="card" style="margin:10px 0;background:rgba(0,0,0,.18)">' +
+    '<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center">' +
+      '<b>' + esc(r.name || (isPrivate ? 'غرفة خاصة' : 'غرفة')) +
+      (r.code ? ' — الرمز: <span dir="ltr">' + esc(r.code) + '</span>' : '') +
+      ' <span class="muted" dir="ltr">(' + esc(id) + ')</span></b>' +
+      '<button class="small danger" data-room-act="' + (isPrivate ? 'cancelPrivate' : 'closeRoom') +
+        '" data-id="' + esc(id) + '">' + (isPrivate ? 'إلغاء الحجز' : 'إغلاق الغرفة') + '</button>' +
+    '</div>' +
+    (players ? '<div class="muted" style="margin-top:6px">اللاعبون: ' + esc(players) + '</div>' : '') +
+    (meta ? '<div class="muted" style="margin-top:4px">' + meta + '</div>' : '') +
+    '<details style="margin-top:8px"><summary>كل بيانات الغرفة</summary><pre class="json">' +
+      esc(JSON.stringify(r, null, 1)) + '</pre></details></div>';
+}
+function renderRooms() {
+  const rooms = state.rooms || [], priv = state.privateRooms || [];
+  $('#roomsList').innerHTML = rooms.length ? rooms.map(r => roomCard(r, false)).join('')
+    : '<p class="hint">لا غرف جارية الآن.</p>';
+  $('#privateRoomsList').innerHTML = priv.length ? priv.map(r => roomCard(r, true)).join('')
+    : '<p class="hint">لا حجوزات غرف خاصة حالياً.</p>';
+}
+function renderAll() {
+  renderStats(); renderForms(); renderPlayers(); renderRooms();
+  $('#updatedAt').textContent = fmtDate(new Date().toISOString());
+}
+
+/* ================= الدخول والتحميل ================= */
+function showLogin(msg, isDisabled) {
+  $('#appView').classList.add('hidden');
+  $('#loginView').classList.remove('hidden');
+  $('#loginAlert').innerHTML = msg
+    ? '<div class="alert ' + (isDisabled ? 'warn' : 'err') + '">' + esc(msg) + '</div>' : '';
+}
+function logout(msg) {
+  session = '';
+  sessionStorage.removeItem('balootFazaAdminSession');
+  showLogin(msg || '');
+}
+async function loadState(silent) {
+  const r = await api('/api/admin/state?session=' + encodeURIComponent(session));
+  if (r.status === 503) {
+    logout('⚠️ لوحة الأدمن معطّلة: لم تُضبط كلمة مرور المدير (ADMIN_PASSWORD) في إعدادات الاستضافة بعد. ' +
+      (r.data.error || 'أضفها من إعدادات البيئة في Render ثم أعد النشر.'));
+    return false;
+  }
+  if (!r.ok || r.data.error) {
+    logout(r.data.error || 'انتهت الجلسة أو تعذّر تحميل البيانات، سجّل الدخول من جديد.');
+    return false;
+  }
+  state = r.data;
+  $('#loginView').classList.add('hidden');
+  $('#appView').classList.remove('hidden');
+  renderAll();
+  if (!silent) toast('تم تحميل بيانات اللوحة ✅');
+  return true;
+}
+$('#loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = $('#loginBtn');
+  btn.disabled = true; btn.textContent = 'جارٍ الدخول…';
+  try {
+    const r = await api('/api/admin/login', {
+      method: 'POST', body: JSON.stringify({ password: $('#password').value })
+    });
+    if (r.status === 503) {
+      showLogin('⚠️ لوحة الأدمن معطّلة حالياً: ' +
+        (r.data.error || 'لم تُضبط كلمة مرور المدير (ADMIN_PASSWORD) في إعدادات الاستضافة.') +
+        ' أضف متغير البيئة ADMIN_PASSWORD بقيمة قوية من لوحة Render (Environment) ثم أعد النشر، وبعدها ستعمل اللوحة.', true);
+      return;
+    }
+    if (!r.ok || !r.data.session) {
+      showLogin(r.data.error || 'كلمة المرور غير صحيحة، حاول مرة أخرى.');
+      return;
+    }
+    session = r.data.session;
+    sessionStorage.setItem('balootFazaAdminSession', session);
+    $('#password').value = '';
+    await loadState();
+  } catch (err) {
+    showLogin('تعذّر الاتصال بالخادم. تأكد أن الموقع يعمل ثم حاول مرة أخرى.');
+  } finally {
+    btn.disabled = false; btn.textContent = 'دخول';
+  }
+});
+$('#logoutBtn').addEventListener('click', () => logout('تم تسجيل الخروج.'));
+$('#refreshBtn').addEventListener('click', () => loadState());
+
+/* ================= التبويبات ================= */
+$('#tabs').addEventListener('click', e => {
+  const btn = e.target.closest('[data-tab]');
+  if (!btn) return;
+  $$('#tabs button').forEach(b => b.classList.toggle('active', b === btn));
+  $$('.tabpane').forEach(p => p.classList.toggle('active', p.id === 'pane-' + btn.dataset.tab));
+});
+
+/* ================= الحفظ ================= */
+const SAVE_MAP = {
+  texts: ['saveTexts', 'texts', 'تم حفظ النصوص وتطبيقها فوراً ✅'],
+  theme: ['saveTheme', 'theme', 'تم حفظ المظهر وتطبيقه فوراً ✅'],
+  settings: ['saveSettings', 'settings', 'تم حفظ الإعدادات وتطبيقها فوراً ✅']
+};
+document.addEventListener('click', async e => {
+  const saveBtn = e.target.closest('[data-save]');
+  if (saveBtn) {
+    const spec = SAVE_MAP[saveBtn.dataset.save];
+    let payload;
+    try { payload = {}; payload[spec[1]] = collect(spec[1]); }
+    catch (err) { toast('⚠️ ' + err.message, true); return; }
+    saveBtn.disabled = true;
+    await runAction(spec[0], payload, spec[2]);
+    saveBtn.disabled = false;
+    return;
+  }
+  if (e.target.closest('[data-reload]')) { await loadState(); return; }
+  const copyBtn = e.target.closest('[data-copy]');
+  if (copyBtn) { copyText(copyBtn.dataset.copy); return; }
+});
+$('#textsDefaultsBtn').addEventListener('click', () => {
+  const defaults = state.defaultTexts || state.textDefaults || (state.defaults && state.defaults.texts);
+  if (!defaults) return;
+  if (!confirm('استبدال النصوص الحالية في النموذج بالافتراضية؟ لن يُحفظ شيء حتى تضغط «حفظ النصوص».')) return;
+  models.texts = clone(defaults);
+  $('#textsForm').innerHTML = formHTML('texts', models.texts);
+  toast('تمت تعبئة النصوص الافتراضية — اضغط «حفظ النصوص» لتطبيقها.');
+});
+/* رفع صورة وسط الطاولة: تتحول لبيانات داخل الحقل نفسه */
+document.addEventListener('change', e => {
+  const fileInput = e.target.closest('[data-image-upload]');
+  if (!fileInput || !fileInput.files || !fileInput.files[0]) return;
+  const file = fileInput.files[0];
+  if (file.size > 1500000) { toast('⚠️ الصورة كبيرة (أكثر من 1.5MB)، اختر صورة أصغر أو استخدم رابطاً.', true); return; }
+  const reader = new FileReader();
+  reader.onload = () => {
+    const field = fileInput.closest('.field');
+    const target = field.querySelector('[data-root]');
+    if (target) target.value = reader.result;
+    let img = field.querySelector('img.preview');
+    if (!img) { img = document.createElement('img'); img.className = 'preview'; field.appendChild(img); }
+    img.src = reader.result;
+    toast('تم إرفاق الصورة — اضغط زر الحفظ لتطبيقها.');
+  };
+  reader.readAsDataURL(file);
+});
+
+/* ================= اللاعبون وVIP ================= */
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(
+      () => toast('تم نسخ الرمز 📋'),
+      () => prompt('انسخ الرمز يدوياً:', text));
+  } else prompt('انسخ الرمز يدوياً:', text);
+}
+$('#playerSearch').addEventListener('input', renderPlayers);
+$('#grantVipNameBtn').addEventListener('click', async () => {
+  const name = $('#grantVipName').value.trim();
+  if (!name) { toast('⚠️ اكتب اسم اللاعب أولاً.', true); return; }
+  const data = await runAction('grantVip', { name: name }, 'تم منح VIP للاعب «' + name + '» 👑');
+  if (data) $('#grantVipName').value = '';
+});
+$('#createVipCodeBtn').addEventListener('click', async () => {
+  const data = await runAction('createVipCode', {}, 'تم إنشاء رمز تفعيل VIP 🎟️');
+  if (data && data.code) {
+    $('#newVipCode').classList.remove('hidden');
+    $('#newVipCodeValue').textContent = data.code;
+  }
+});
+$('#copyVipCodeBtn').addEventListener('click', () => copyText($('#newVipCodeValue').textContent));
+$('#playersBody').addEventListener('click', async e => {
+  const btn = e.target.closest('[data-pact]');
+  if (!btn) return;
+  const act = btn.dataset.pact, id = btn.dataset.id;
+  if (act === 'grantVip') await runAction('grantVip', { playerId: id }, 'تم منح VIP 👑');
+  else if (act === 'revokeVip') {
+    if (confirm('سحب VIP من هذا اللاعب؟')) await runAction('revokeVip', { playerId: id }, 'تم سحب VIP.');
+  } else if (act === 'ban') {
+    if (confirm('حظر هذا اللاعب ومنعه من اللعب؟')) await runAction('ban', { playerId: id }, 'تم حظر اللاعب 🚫');
+  } else if (act === 'unban') await runAction('unban', { playerId: id }, 'تم رفع الحظر ✅');
+  else if (act === 'resetPlayer') {
+    if (confirm('تصفير هذا اللاعب (الكوينز والإحصائيات والتخصيص)؟ لا يمكن التراجع.'))
+      await runAction('resetPlayer', { playerId: id }, 'تم تصفير اللاعب.');
+  } else if (act === 'adjustCoins') {
+    const amountStr = prompt('المبلغ للاعب «' + (btn.dataset.name || id) + '»\nرقم موجب للمنح، وسالب للخصم (مثال: 500 أو -200):');
+    if (amountStr == null) return;
+    const amount = Number(amountStr);
+    if (!amountStr.trim() || isNaN(amount) || amount === 0) { toast('⚠️ أدخل مبلغاً صحيحاً غير صفري.', true); return; }
+    const reason = prompt('سبب الحركة (يظهر في السجل):', amount > 0 ? 'منح من الإدارة' : 'خصم من الإدارة');
+    if (reason == null) return;
+    await runAction('adjustCoins', { playerId: id, amount: amount, reason: reason },
+      'تم تعديل رصيد اللاعب بمقدار ' + amount + ' 🪙');
+  }
+});
+
+/* ================= الغرف ================= */
+document.addEventListener('click', async e => {
+  const btn = e.target.closest('[data-room-act]');
+  if (!btn) return;
+  const act = btn.dataset.roomAct, id = btn.dataset.id;
+  const msg = act === 'closeRoom' ? 'إغلاق هذه الغرفة وإخراج لاعبيها؟' : 'إلغاء حجز هذه الغرفة الخاصة؟';
+  if (confirm(msg)) await runAction(act, { roomId: id },
+    act === 'closeRoom' ? 'تم إغلاق الغرفة.' : 'تم إلغاء الحجز.');
+});
+
+/* ================= البيانات ================= */
+$('#backupBtn').addEventListener('click', async () => {
+  const data = await runAction('backup', {}, null, false);
+  if (!data) return;
+  const backup = data.backup != null ? data.backup : data;
+  const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'baloot-faza-backup-' + stamp + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  toast('تم تنزيل النسخة الاحتياطية ⬇️ احفظها في مكان آمن.');
+});
+$('#restoreBtn').addEventListener('click', () => $('#restoreFile').click());
+$('#restoreFile').addEventListener('change', e => {
+  const file = e.target.files && e.target.files[0];
+  e.target.value = '';
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = async () => {
+    let parsed;
+    try { parsed = JSON.parse(reader.result); }
+    catch (err) { toast('⚠️ الملف ليس JSON صالحاً.', true); return; }
+    const backup = parsed && parsed.backup != null ? parsed.backup : parsed;
+    if (!confirm('استعادة هذه النسخة ستستبدل البيانات الحالية بالكامل. متأكد؟')) return;
+    await runAction('restore', { backup: backup }, 'تمت استعادة النسخة الاحتياطية ✅');
+  };
+  reader.readAsText(file);
+});
+$('#clearHistoryBtn').addEventListener('click', async () => {
+  if (confirm('مسح سجل حركات الكوينز والسجلات التاريخية؟ اللاعبون والإعدادات لن يتأثروا.'))
+    await runAction('clearHistory', {}, 'تم مسح السجل 🧹');
+});
+$('#resetAllBtn').addEventListener('click', async () => {
+  if ($('#resetConfirm').value.trim() !== 'RESET') {
+    toast('⚠️ اكتب RESET بالضبط في حقل التأكيد أولاً.', true);
+    return;
+  }
+  if (!confirm('تحذير أخير: سيُحذف كل شيء نهائياً. هل أخذت نسخة احتياطية؟ اضغط موافق للتصفير الشامل.')) return;
+  const data = await runAction('resetAll', { confirm: 'RESET' }, 'تم التصفير الشامل، عادت اللعبة لحالتها الافتراضية.');
+  if (data) $('#resetConfirm').value = '';
+});
+
+/* ================= البداية ================= */
+if (session) loadState(true);
+else showLogin('');
+</script>
+</body>
+</html>
